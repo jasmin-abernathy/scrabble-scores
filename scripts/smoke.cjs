@@ -20,8 +20,7 @@ const {pathToFileURL}=require('node:url');
  assert.match(await p.locator('.bag-info').innerText(),/82 tile/);
  await p.getByRole('button',{name:'Extend an existing word'}).click();
  await p.locator('#old-select').selectOption({label:'QUIZ'});
- await p.locator('#extended-word').fill('QUIZZES'); // only one Z exists, use an extension that does not use a second Z
- await p.locator('#extended-word').fill('QUIZES'); // scorer is not the dictionary; use a known-word check separately
+ await p.locator('#extended-word').fill('QUIZES'); // intentional invalid play to challenge
  await p.locator('#apply-extension').click();
  assert.equal(await p.locator('.tile.existing').count(),4);
  await p.getByRole('button',{name:'Save turn'}).click();
