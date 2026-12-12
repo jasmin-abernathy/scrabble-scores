@@ -1,5 +1,11 @@
 # Scrabble Scores EN
 
+Original project by **Jasmin Lévêque (Le Potager du Web)** — [MIT License](LICENSE). Free to use, adapt and redistribute, including commercially, while retaining the copyright and license notice. Independent app; third-party trademarks and dictionaries are not licensed here.
+
+This is the self-contained English edition on the `edition-en` branch. The French edition lives on [`main`](https://github.com/jasmin-abernathy/scrabble-scores/tree/main). [Create an edition in your own language (English/French guide)](docs/LOCALIZATION.md). Both Android apps can be installed side by side.
+
+[Download the signed EN APK](https://app.lepotager.org/downloads/scrabble-scores-en/Scrabble-Scores-EN.apk) · [English project page](https://app.lepotager.org/en/projects/scrabble-scores-en/) · [Security](SECURITY.md).
+
 Independent offline Android scorekeeper for physical English-language Scrabble games, 2–4 players. Separate app from Scrabble Scores FR (package org.lepotager.scrabblescores.en.app).
 
 ## English edition 0.1.0
@@ -14,3 +20,6 @@ International reference: Collins Scrabble Words (CSW24). [Collins word checker](
 `gradle -p android assembleRelease`
 
 The edition-en CI produces a zipaligned unsigned release. Sign only with the retained production key, outside Git, and verify before distribution. Never ship debug or unsigned packages. 
+
+## Distribution
+The official signed APK, checksum and release metadata are hosted on app.lepotager.org. Forks must use their own app ID, signing key and distribution channel. See [localization guide](docs/LOCALIZATION.md).
