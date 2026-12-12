@@ -157,3 +157,20 @@ test('score manuel : bonus de scrabble automatique sans double comptage',()=>{
  assert.equal(manualScore(24,6),24);
  assert.throws(()=>manualScore(24,7,true));
 });
+
+import {registerProfiles,restoreProfiles,forgetProfile} from './game.mjs';
+test('joueurs : inscription automatique, pas de doublons de casse',()=>{
+ assert.deepEqual(registerProfiles(['Jasmin'],[' jasmin ','Papa']),['Jasmin','Papa']);
+});
+test('joueurs : suppression persistante même si le joueur a un historique',()=>{
+ const old={profiles:['Jasmin','Papa'],names:['Jasmin','Papa'],games:[{players:['Jasmin','Papa']}]};
+ const next=forgetProfile(old,'Papa');
+ assert.deepEqual(next.profiles,['Jasmin']);assert.deepEqual(next.names,['Jasmin','']);
+ assert.deepEqual(next.games,old.games);assert.deepEqual(restoreProfiles(JSON.parse(JSON.stringify(next))),['Jasmin']);
+ assert.deepEqual(registerProfiles(next.profiles,['Papa']),['Jasmin','Papa']);
+});
+test('joueurs : reprise des anciens historiques sans réinscrire une liste volontairement vide',()=>{
+ const games=[{players:['A','B']}];
+ assert.deepEqual(restoreProfiles({games}),['A','B']);
+ assert.deepEqual(restoreProfiles({games,profiles:[]}),[]);
+});
