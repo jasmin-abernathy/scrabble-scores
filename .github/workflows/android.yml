@@ -1,4 +1,4 @@
-name: Tests et APK Android
+name: Tests et APK Android release
 on:
   push:
     branches: [main]
@@ -26,9 +26,19 @@ jobs:
         with:
           packages: platform-tools
       - run: sdkmanager "platforms;android-35" "build-tools;35.0.0"
-      - run: gradle -p android assembleDebug
+      - run: gradle -p android assembleRelease
+      - name: Préparer et contrôler le paquet non signé
+        run: |
+          set -euo pipefail
+          mkdir -p release-package
+          BT="$ANDROID_HOME/build-tools/35.0.0"
+          "$BT/zipalign" -f -p 4 android/app/build/outputs/apk/release/app-release-unsigned.apk release-package/app-release-aligned-unsigned.apk
+          "$BT/zipalign" -c -p 4 release-package/app-release-aligned-unsigned.apk
+          "$BT/aapt" dump badging release-package/app-release-aligned-unsigned.apk
+          cp "$BT/lib/apksigner.jar" release-package/apksigner.jar
+          sha256sum release-package/*.apk release-package/*.jar
       - uses: actions/upload-artifact@v4
         with:
-          name: compteur-de-lettres-apk-test
-          path: android/app/build/outputs/apk/debug/app-debug.apk
+          name: scrabble-scores-fr-release-unsigned
+          path: release-package/
           if-no-files-found: error

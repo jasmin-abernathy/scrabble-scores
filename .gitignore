@@ -6,3 +6,8 @@ android/local.properties
 *.apk
 
 node_modules/
+
+release-signing/
+*.p12
+*.jks
+*.keystore

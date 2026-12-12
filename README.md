@@ -47,3 +47,13 @@ Validation sur Android réel (WebView, clavier, sauvegarde, zone système), expo
 - APK de test isolée (identifiant temporaire distinct de 0.1.2, certificats de debug CI non stables). Pas de migration automatique des données entre les deux installations.
 
 - Bonus de 50 points automatique à sept jetons en mode manuel, avec option « déjà inclus ».
+
+
+## 0.1.4 — première version de distribution
+
+- Actions Passer/Échanger au-dessus de la saisie ; autres actions en pleine largeur et colorées.
+- Paramètres : profil personnel et pseudonyme réutilisé, enregistrement automatique et suppression volontaire des joueurs sans effacer les parties.
+- Saisie directe des chevalets réels lorsque des lettres posées sont inconnues, y compris en mode mixte.
+- Soutien facultatif via le lien Revolut du Potager du Web.
+- Identifiant Android stable : `org.lepotager.scrabblescores.fr.app` ; versionCode 5. Les versions de test antérieures utilisent des identifiants et/ou certificats différents ; elles ne sont pas remplacées.
+- Le workflow produit un APK release non débogable, aligné et non signé. Le signer hors CI avec la clé de production conservée dans un espace privé, jamais dans Git. Conserver cette clé pour chaque mise à jour. Exemple (apksigner issu des Android Build Tools) : `java -jar apksigner.jar sign --ks /chemin/vers/cle.p12 --ks-key-alias scrabble-scores-fr --out Scrabble-Scores-FR-0.1.4.apk app-release-aligned-unsigned.apk`. Vérifier ensuite avec `java -jar apksigner.jar verify --verbose --print-certs Scrabble-Scores-FR-0.1.4.apk`.
