@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {TILES} from './scoring.mjs';
-import {newGame,addTurn,summarize,calculateWords,closeGame,parseTiles,isOpeningMove} from './game.mjs';
+import {newGame,addTurn,summarize,calculateWords,closeGame,parseTiles,isOpeningMove,crossCandidates,resolveCross,extensionOffsets} from './game.mjs';
 test('tour manuel incomplet puis suivi exact',()=>{let g=newGame(['A','B']);g=addTurn(g,{points:12,tiles:null});g=addTurn(g,{points:10,tiles:['Z']});assert.deepEqual(summarize(g).scores,[12,10]);assert.equal(summarize(g).complete,false);assert.equal(summarize(g).stock.Z,0);});
 test('mot croisé partageant une case premium',()=>{const p=[{letter:'A',tile:'A',fresh:true,wordMultiplier:2},{letter:'B',tile:'B',fresh:false}];const r=calculateWords(p,[[{letter:'A',ref:0},{letter:'S'}]]);assert.equal(r.points,12);assert.deepEqual(r.tiles,['A']);});
 test('joker existant et nouvelle lettre',()=>{const r=calculateWords([{letter:'Z',tile:'?',fresh:false},{letter:'A',tile:'A',fresh:true}]);assert.equal(r.points,1);});
@@ -69,4 +69,30 @@ test('premier mot refuse les primes de mot impossibles et les raccords',()=>{
  assert.throws(()=>calculateWords([{...cells[0],wordMultiplier:3},...cells.slice(1)],[],{opening:true}));
  assert.throws(()=>calculateWords([{...cells[0],fresh:false},...cells.slice(1)],[],{opening:true}));
  assert.throws(()=>calculateWords(cells,[[{letter:'C',ref:0},{letter:'A'}]],{opening:true}));
+});
+
+test('raccord unique déduit automatiquement : seules les lettres nouvelles comptent',()=>{
+ const p=[{letter:'A',tile:'A',fresh:false},{letter:'S',tile:'S',fresh:true,wordMultiplier:2}];
+ const cross=[...'CHATS'].map(letter=>({letter,ref:null}));
+ const resolved=resolveCross(p,cross);
+ assert.deepEqual(resolved.map(c=>c.ref),[null,null,null,null,1]);
+ const r=calculateWords(p,[resolved]);
+ assert.equal(r.points,24);assert.deepEqual(r.tiles,['S']);
+});
+test('plusieurs raccords possibles : pas de choix arbitraire, sélection conservée',()=>{
+ const p=[...'SAS'].map(letter=>({letter,tile:letter,fresh:true}));
+ const w=[...'AS'].map(letter=>({letter,ref:null}));
+ assert.equal(crossCandidates(p,w).length,3);
+ assert.deepEqual(resolveCross(p,w).map(c=>c.ref),[null,null]);
+ const selected=resolveCross(p,[w[0],{...w[1],ref:2,chosen:true}]);
+ assert.deepEqual(selected.map(c=>c.ref),[null,2]);
+ assert.deepEqual(resolveCross(p.map((c,i)=>({...c,fresh:i!==2})),selected).map(c=>c.ref),[null,null]);
+});
+test('prolongement en préfixe, suffixe ou des deux côtés',()=>{
+ assert.deepEqual(extensionOffsets('CHAT','CHATS'),[0]);
+ assert.deepEqual(extensionOffsets('CHAT','ACHAT'),[1]);
+ assert.deepEqual(extensionOffsets('CHAT','ACHATS'),[1]);
+ assert.deepEqual(extensionOffsets('AS','SASAS'),[1,3]);
+ assert.deepEqual(extensionOffsets('CHAT','CHIEN'),[]);
+ assert.deepEqual(extensionOffsets('CHAT','CHAT'),[]);
 });

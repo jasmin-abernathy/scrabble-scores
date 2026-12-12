@@ -77,3 +77,21 @@ export function closeGame(game,racks,finisher=null) {
  return {...game,result:{racks,finisher,adjustments,complete}};
 }
 
+
+// A perpendicular word intersects the main line at exactly one newly placed tile.
+// Equal letters are candidate intersections, not necessarily the same physical tile.
+export function crossCandidates(primary,secondary) {
+ return secondary.flatMap((c,i)=>primary.flatMap((p,k)=>p.fresh&&p.letter===c.letter?[{i,k,letter:c.letter}]:[]));
+}
+export function resolveCross(primary,secondary) {
+ const candidates=crossCandidates(primary,secondary);
+ const selected=candidates.find(({i,k})=>secondary[i].chosen&&secondary[i].ref===k);
+ const match=selected||(candidates.length===1?candidates[0]:null);
+ return secondary.map((c,i)=>({...c,ref:match?.i===i?match.k:null,chosen:!!selected&&selected.i===i,...(match?.i===i?{blank:false}:{})}));
+}
+// Locate a previously placed complete word inside its extension (prefix and/or suffix).
+export function extensionOffsets(oldWord,newWord) {
+ const old=normalizeWord(oldWord),next=normalizeWord(newWord);
+ if(old.length<2||next.length<=old.length||next.length>15||next.length-old.length>7)return [];
+ return Array.from({length:next.length-old.length+1},(_,i)=>i).filter(i=>next.slice(i,i+old.length)===old);
+}
