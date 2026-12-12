@@ -174,3 +174,16 @@ test('joueurs : reprise des anciens historiques sans réinscrire une liste volon
  assert.deepEqual(restoreProfiles({games}),['A','B']);
  assert.deepEqual(restoreProfiles({games,profiles:[]}),[]);
 });
+
+test('fin mixte : lettres réelles saisies, inventaire partiel et jokers',()=>{
+ let g=newGame(['A','B']);
+ g=addTurn(g,calculateWords([...'CHAT'].map(letter=>({letter,tile:letter,fresh:true})),[],{opening:true}));
+ g=addTurn(g,{points:10,tiles:null,tileCount:3,label:'Score manuel'});
+ assert.equal(summarize(g).complete,false);
+ assert.deepEqual(summarize(g).rackCounts,[7,7]);
+ const racks=[parseTiles('Z ? A E I O U'),parseTiles('EEEEEEE')];
+ const result=closeGame(g,racks).result;
+ assert.deepEqual(result.adjustments.map(x=>x.adjustment),[-15,-7]);
+ assert.deepEqual(result.adjustments.map(x=>x.total),[3,3]);
+ assert.throws(()=>closeGame(g,[parseTiles('ZZAEIOU'),racks[1]]));
+});
