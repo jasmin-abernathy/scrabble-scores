@@ -1,7 +1,7 @@
-name: Tests et APK Android release
+name: Tests and Android release APK
 on:
   push:
-    branches: [main]
+    branches: [edition-en]
   workflow_dispatch:
 permissions:
   contents: read
@@ -39,6 +39,6 @@ jobs:
           sha256sum release-package/*.apk release-package/*.jar
       - uses: actions/upload-artifact@v4
         with:
-          name: scrabble-scores-fr-release-unsigned
+          name: scrabble-scores-en-release-unsigned
           path: release-package/
           if-no-files-found: error

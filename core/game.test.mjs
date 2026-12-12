@@ -58,10 +58,10 @@ test('premier scrabble : 50 points après le doublement',()=>{
 test('ouverture après passe ou échange mais pas après un mot manuel sans suivi',()=>{
  let g=newGame(['A','B']);
  assert.equal(isOpeningMove(g),true);
- g=addTurn(g,{points:0,tiles:[],label:'Passe'});
- g=addTurn(g,{points:0,tiles:[],label:'Échange'});
+ g=addTurn(g,{points:0,tiles:[],label:'Pass'});
+ g=addTurn(g,{points:0,tiles:[],label:'Exchange'});
  assert.equal(isOpeningMove(g),true);
- g=addTurn(g,{points:0,tiles:null,label:'Score manuel'});
+ g=addTurn(g,{points:0,tiles:null,label:'Manual score'});
  assert.equal(isOpeningMove(g),false);
 });
 test('premier mot refuse les primes de mot impossibles et les raccords',()=>{
@@ -100,22 +100,22 @@ test('prolongement en préfixe, suffixe ou des deux côtés',()=>{
 import {knownWords,boardConnections,extensionCells,crossExtensions,contestLast} from './game.mjs';
 test('sac, chevalets, compteurs manuels et échanges',()=>{
  let g=newGame(['A','B','C']);
- assert.equal(summarize(g).bag,81);
- g=addTurn(g,{points:10,tiles:null,tileCount:4,label:'Score manuel'});
+ assert.equal(summarize(g).bag,79);
+ g=addTurn(g,{points:10,tiles:null,tileCount:4,label:'Manual score'});
  g=addTurn(g,{points:6,tiles:['A','B'],label:'AB'});
- g=addTurn(g,{points:0,tiles:[],label:'Échange'});
+ g=addTurn(g,{points:0,tiles:[],label:'Exchange'});
  const s=summarize(g);
- assert.equal(s.bag,75);assert.deepEqual(s.rackCounts,[7,7,7]);assert.deepEqual(s.placedCounts,[4,2,0]);assert.equal(s.complete,false);
+ assert.equal(s.bag,73);assert.deepEqual(s.rackCounts,[7,7,7]);assert.deepEqual(s.placedCounts,[4,2,0]);assert.equal(s.complete,false);
 });
 test('détection du chevalet vidé après épuisement du sac',()=>{
  let g=newGame(['A','B']);
- for(let i=0;i<13;i++)g=addTurn(g,{points:12,tiles:null,tileCount:7,label:'Score manuel'});
- const s=summarize(g);assert.equal(s.bag,0);assert.deepEqual(s.rackCounts,[4,7]);assert.equal(s.finisher,null);
- g=addTurn(g,{points:9,tiles:null,tileCount:7,label:'Score manuel'});
+ for(let i=0;i<13;i++)g=addTurn(g,{points:12,tiles:null,tileCount:7,label:'Manual score'});
+ const s=summarize(g);assert.equal(s.bag,0);assert.deepEqual(s.rackCounts,[2,7]);assert.equal(s.finisher,null);
+ g=addTurn(g,{points:9,tiles:null,tileCount:7,label:'Manual score'});
  assert.equal(summarize(g).finisher,1);
- assert.deepEqual(summarize(g).rackCounts,[4,0]);
+ assert.deepEqual(summarize(g).rackCounts,[2,0]);
  assert.throws(()=>closeGame(g,[['A'],[]],1));
- assert.deepEqual(closeGame(g,[['A','B','C','D'],[]],1).result.adjustments.map(x=>x.adjustment),[-9,9]);
+ assert.deepEqual(closeGame(g,[['A','B'],[]],1).result.adjustments.map(x=>x.adjustment),[-4,4]);
 });
 test('historique, raccords, joker et prolongement principal ou secondaire',()=>{
  let g=newGame(['A','B']);
@@ -132,22 +132,22 @@ test('historique, raccords, joker et prolongement principal ou secondaire',()=>{
  assert.deepEqual(knownWords(g).map(e=>e.text),['CHATS','BRIQUETS']);
  assert.equal(summarize(g).placedCounts[0],5);
 });
-test('contestation mixte annule tout le coup, conserve la pénalité et restitue le sac',()=>{
+test('Mixed challenge rejects the entire turn without penalty',()=>{
  let g=newGame(['A','B']);
  const t=calculateWords([...'CHAT'].map(letter=>({letter,tile:letter,fresh:true})),[],{opening:true});
- g=addTurn(g,t);assert.equal(summarize(g).bag,84);
+ g=addTurn(g,t);assert.equal(summarize(g).bag,82);
  g=contestLast(g,[{word:'CHAT',valid:true},{word:'EXEMPLE',valid:false}]);
- const s=summarize(g);assert.deepEqual(s.scores,[0,-5]);assert.equal(s.bag,88);assert.deepEqual(s.placedCounts,[0,0]);assert.deepEqual(knownWords(g),[]);assert.equal(s.active,1);assert.equal(isOpeningMove(g),true);
+ const s=summarize(g);assert.deepEqual(s.scores,[0,0]);assert.equal(s.bag,86);assert.deepEqual(s.placedCounts,[0,0]);assert.deepEqual(knownWords(g),[]);assert.equal(s.active,1);assert.equal(isOpeningMove(g),true);
  assert.throws(()=>contestLast(g,[{word:'CHAT',valid:false}]));
 });
 test('contestation non justifiée conserve le coup et sa consommation',()=>{
- let g=addTurn(newGame(['A','B']),{points:12,tiles:null,tileCount:3,label:'Score manuel'});
- g=contestLast(g,[{word:'CHAT',valid:true}]);assert.deepEqual(summarize(g).scores,[12,-5]);assert.equal(summarize(g).bag,85);assert.equal(summarize(g).active,1);
+ let g=addTurn(newGame(['A','B']),{points:12,tiles:null,tileCount:3,label:'Manual score'});
+ g=contestLast(g,[{word:'CHAT',valid:true}]);assert.deepEqual(summarize(g).scores,[17,0]);assert.equal(summarize(g).bag,83);assert.equal(summarize(g).active,1);
 });
-test('trois passes successives de tous les joueurs',()=>{
+test('Six consecutive scoreless turns end game',()=>{
  let g=newGame(['A','B','C']);
- for(let i=0;i<9;i++)g=addTurn(g,{points:0,tiles:[],label:'Passe'});
- assert.equal(summarize(g).blocked,true);assert.equal(summarize(g).bag,81);
+ for(let i=0;i<6;i++)g=addTurn(g,{points:0,tiles:[],label:'Pass'});
+ assert.equal(summarize(g).blocked,true);assert.equal(summarize(g).bag,79);
 });
 
 import {manualScore} from './game.mjs';
@@ -178,7 +178,7 @@ test('joueurs : reprise des anciens historiques sans réinscrire une liste volon
 test('fin mixte : lettres réelles saisies, inventaire partiel et jokers',()=>{
  let g=newGame(['A','B']);
  g=addTurn(g,calculateWords([...'CHAT'].map(letter=>({letter,tile:letter,fresh:true})),[],{opening:true}));
- g=addTurn(g,{points:10,tiles:null,tileCount:3,label:'Score manuel'});
+ g=addTurn(g,{points:10,tiles:null,tileCount:3,label:'Manual score'});
  assert.equal(summarize(g).complete,false);
  assert.deepEqual(summarize(g).rackCounts,[7,7]);
  const racks=[parseTiles('Z ? A E I O U'),parseTiles('EEEEEEE')];
@@ -201,4 +201,22 @@ test('profil personnel : enregistré, identifié et proposé sans toucher aux pa
  assert.equal(forgetProfile(next,'Jasmin').selfName,'');
  assert.equal(setPersonalName(next,'').selfName,'');
  assert.deepEqual(setPersonalName(next,'').profiles,next.profiles);
+});
+
+test('English bag and changed tile values',()=>{
+ assert.deepEqual(['K','M','Q','W','X','Y'].map(t=>TILES[t][1]),[5,3,10,4,8,4]);
+ assert.deepEqual(['E','D','G','I','L','O','S','U','W','Y'].map(t=>TILES[t][0]),[12,4,3,9,4,8,4,4,2,2]);
+ assert.equal(summarize(newGame(['A','B','C','D'])).bag,72);
+ const cells=[...'QUIZ'].map(letter=>({letter,tile:letter,fresh:true}));
+ assert.equal(calculateWords(cells,[],{opening:true}).points,44);
+});
+test('No challenge bonus by choice; failed challenge awards to challenged player only',()=>{
+ const base=addTurn(newGame(['A','B','C']),{points:12,tiles:null,tileCount:3,label:'Manual score'});
+ assert.deepEqual(summarize(contestLast(base,[{word:'QUIZ',valid:true}],2,false)).scores,[12,0,0]);
+ assert.deepEqual(summarize(contestLast(base,[{word:'QUIZ',valid:true},{word:'CAT',valid:true}],2,true)).scores,[22,0,0]);
+});
+test('Scoreless passes and exchanges count together',()=>{
+ let g=newGame(['A','B','C','D']);
+ for(let i=0;i<6;i++)g=addTurn(g,{points:0,tiles:[],label:i%2?'Pass':'Exchange'});
+ assert.equal(summarize(g).blocked,true);
 });

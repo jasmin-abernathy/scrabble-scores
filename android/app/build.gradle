@@ -3,11 +3,11 @@ android {
  namespace 'org.lepotager.scrabblescores'
  compileSdk 35
  defaultConfig {
-  applicationId 'org.lepotager.scrabblescores.fr.app'
+  applicationId 'org.lepotager.scrabblescores.en.app'
   minSdk 23
   targetSdk 35
-  versionCode 5
-  versionName '0.1.4'
+  versionCode 1
+  versionName '0.1.0'
  }
 }
 

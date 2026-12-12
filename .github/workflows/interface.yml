@@ -1,7 +1,7 @@
-name: Tests interface mobile
+name: Mobile interface tests
 on:
   push:
-    branches: [main]
+    branches: [edition-en]
   workflow_dispatch:
 permissions:
   contents: read

@@ -1,63 +1,16 @@
-# Scrabble Scores (nom de travail)
+# Scrabble Scores EN
 
-Application Android indépendante de comptage pour les parties physiques de Scrabble francophone. Hors ligne, sans compte ni publicité. Interface à définir avec Jasmin à partir de captures de référence, sans reprendre le code ou les ressources propriétaires.
+Independent offline Android scorekeeper for physical English-language Scrabble games, 2–4 players. Separate app from Scrabble Scores FR (package org.lepotager.scrabblescores.en.app).
 
-## Références
-- [ODS, mots autorisés (FFSc)](https://www.ffsc.fr/initiation.php?page=mots-autorises) : ODS 9 en vigueur depuis janvier 2024.
-- [Règlements classiques FFSc](https://www.ffsc.fr/classique.php?page=reglements) : version du 1er septembre 2026.
+## English edition 0.1.0
 
-Aucun lexique ODS redistribué sans autorisation. Le comptage ne dépend pas d'un dictionnaire.
+100 tiles, including two blanks, English tile counts and values, automatic centre double-word bonus, letter and word premiums, crosswords, extensions, 50-point bingo, manual scores, stored profiles, bag/rack tracking, challenge workflow, endgame adjustments and history.
 
-## V1
-- 2 à 4 joueurs, historique modifiable, sauvegarde locale.
-- Saisie des mots, distinction des jetons nouvellement posés et déjà présents, jokers et multiplicateurs.
-- Inventaire des 102 jetons invisible pendant le jeu, recalculé après correction.
-- Fin du jeu : répartir les jetons non posés entre chevalets et sac, vérifier la cohérence, calculer les ajustements et le classement.
-- Partie bloquée : déduire les chevalets sans bonus. Chevalet vidé et sac vide : transférer les points des autres chevalets au joueur qui termine.
+International reference: Collins Scrabble Words (CSW24). [Collins word checker](https://scrabblechecker.collinsdictionary.com/check/). No proprietary word list bundled; import your own authorised text list if desired. North American competitive play uses NWL2023; this edition does not claim to adjudicate that dictionary. The optional 5-point challenge bonus is awarded to the challenged player per word only if every challenged word is valid. Otherwise no penalty (family mode); loss-of-turn challenge variants are not automated. Six consecutive scoreless turns prompt closure, remaining rack values are deducted and transferred to the player going out if the bag is empty.
 
-Architecture Android et licence à confirmer. Le moteur initial est indépendant de l'interface. Pas encore d'APK.
+## Build
+`node --test core/*.test.mjs`
+`node scripts/build.mjs --android`
+`gradle -p android assembleRelease`
 
-
-## Version 0.1.0 — Compteur de lettres
-Première implémentation hors ligne, en français, avec interface originale (HTML/CSS/JS) et conteneur Android WebView natif. Les parties sont sauvegardées sur l'appareil. Aucun compte et aucune permission Internet.
-
-`node --test core/*.test.mjs` lance les tests du moteur.
-`node scripts/build.mjs` génère le bundle du site local (ouvrir web/index.html).
-`node scripts/build.mjs --android` prépare les ressources locales Android.
-Avec JDK 17, SDK Android 35 et Gradle 8.9 : `gradle -p android assembleDebug`.
-Le workflow GitHub Actions construit l'APK de test et la met à disposition en artifact si la compilation réussit.
-
-### Périmètre implémenté
-- 2 à 4 joueurs, chronomètre facultatif, sauvegarde, historique, statistiques, couleurs fixes distinctes par joueur.
-- Comptage manuel avec suivi optionnel, ou assisté avec bonus de lettres et mots, jokers, mots croisés, correction et annulation.
-- Fin de partie : répartition des lettres restantes, transfert de points si chevalet vidé et sac vide, déductions seules si blocage. Si inventaire incomplet, saisie directe et confirmation.
-- Partage des résultats en texte via Android.
-
-### À vérifier / compléter
-Validation sur Android réel (WebView, clavier, sauvegarde, zone système), exports PDF/PNG/CSV, couleurs personnalisables, chronomètre personnalisé, tests de bout en bout et choix du nom/licence. Le lexique ODS n'est pas inclus. Le calculateur ne vérifie pas le placement exact sur le plateau ni l'admissibilité des mots : ces éléments sont contrôlés par les joueurs.
-
-
-## 0.1.3 — Scrabble Scores FR
-
-- Joueurs réutilisables, compteurs de sac, de chevalet et de jetons posés (identité facultative en mode manuel).
-- Recherche dans les mots enregistrés, raccords proposés et prolongements explicites ; conservation des jokers connus. Sans carte du plateau, les raccords ambigus sont à confirmer. Les anciens tours manuels sans lettres ne fournissent pas de mots ni de données lexicales.
-- Proposition de clôture lorsque le sac et un chevalet sont vides, ou après trois passes consécutives par joueur. Les échanges nécessitent sept jetons dans le sac.
-- Contestation du dernier coup, annulation complète si un mot est refusé, pénalité de 5 points pour chaque contestation injustifiée (facultative en famille).
-- Référence ODS 9 et [vérificateur officiel FFSc](https://www.ffscrabble.fr/verificateur-de-mots/) ouvert dans le navigateur. Aucun lexique ODS distribué ni appel automatisé au site. Mode familial avec confirmation des mots, ou vérification locale si l'utilisateur importe son propre lexique autorisé au format TXT (un mot par ligne).
-- APK de test isolée (identifiant temporaire distinct de 0.1.2, certificats de debug CI non stables). Pas de migration automatique des données entre les deux installations.
-
-- Bonus de 50 points automatique à sept jetons en mode manuel, avec option « déjà inclus ».
-
-
-## 0.1.4 — première version de distribution
-
-- Actions Passer/Échanger au-dessus de la saisie ; autres actions en pleine largeur et colorées.
-- Paramètres : profil personnel et pseudonyme réutilisé, enregistrement automatique et suppression volontaire des joueurs sans effacer les parties.
-- Saisie directe des chevalets réels lorsque des lettres posées sont inconnues, y compris en mode mixte.
-- Soutien facultatif via le lien Revolut du Potager du Web.
-- Identifiant Android stable : `org.lepotager.scrabblescores.fr.app` ; versionCode 5. Les versions de test antérieures utilisent des identifiants et/ou certificats différents ; elles ne sont pas remplacées.
-- Le workflow produit un APK release non débogable, aligné et non signé. Le signer hors CI avec la clé de production conservée dans un espace privé, jamais dans Git. Conserver cette clé pour chaque mise à jour. Exemple (apksigner issu des Android Build Tools) : `java -jar apksigner.jar sign --ks /chemin/vers/cle.p12 --ks-key-alias scrabble-scores-fr --out Scrabble-Scores-FR-0.1.4.apk app-release-aligned-unsigned.apk`. Vérifier ensuite avec `java -jar apksigner.jar verify --verbose --print-certs Scrabble-Scores-FR-0.1.4.apk`.
-
-### Distribution publique
-
-Après compilation, signature et vérification du certificat de production, publier ensemble `Scrabble-Scores-FR.apk`, `SHA256SUMS.txt` (sortie de `sha256sum Scrabble-Scores-FR.apk`) et `release.json` dans le dépôt `jasmin-abernathy/executive-function-app`, branche main, sous `web/app.lepotager.org/downloads/scrabble-scores-fr/`. Le déploiement du catalogue récupère automatiquement ces fichiers. Ne jamais publier un APK de test ou non signé à cet emplacement. URL permanente : https://app.lepotager.org/downloads/scrabble-scores-fr/Scrabble-Scores-FR.apk. Vérifier la somme de contrôle après téléchargement HTTP. Certificat SHA-256 de production : `b4a0d8efffecee9ec1a8a432f9c8ca97e8d8d7cf14e448053ec058700a3c5d62`. Clé et mot de passe hors Git.
+The edition-en CI produces a zipaligned unsigned release. Sign only with the retained production key, outside Git, and verify before distribution. Never ship debug or unsigned packages. 

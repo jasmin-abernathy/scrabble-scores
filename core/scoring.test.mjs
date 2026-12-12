@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import {TILES,remaining,finish,scoreMove} from './scoring.mjs';
 const all=Object.entries(TILES).flatMap(([t,[n]])=>Array(n).fill(t));
 function without(tiles){const a=[...all];for(const t of tiles)a.splice(a.indexOf(t),1);return a;}
-test('102 jetons et deux jokers',()=>{assert.equal(all.length,102);assert.equal(remaining([])['?'],2);});
+test('100 tiles and two blanks',()=>{assert.equal(all.length,100);assert.equal(remaining([])['?'],2);});
 test('inventaire et excédent',()=>{assert.equal(remaining(['Z']).Z,0);assert.throws(()=>remaining(['Z','Z']));});
 test('fin avec chevalet vidé',()=>{assert.deepEqual(finish({scores:[250,220,240],placed:without(['A','Z','J']),racks:[[],['A','Z'],['J']],finisher:0}).map(x=>x.total),[269,209,232]);});
 test('fin bloquée avec sac',()=>{assert.deepEqual(finish({scores:[20,30],placed:without(['A','Z','E']),racks:[['A'],['Z']],bag:['E']}).map(x=>x.total),[19,20]);});
