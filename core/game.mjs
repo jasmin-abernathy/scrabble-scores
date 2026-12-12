@@ -8,6 +8,25 @@ export function parseTiles(value) {
  if(!/^[A-Z?]*$/.test(raw)||raw.length>7) throw new Error('Saisissez au maximum sept lettres (joker : ?).');
  return [...raw];
 }
+export function profileKey(name) {
+ return name.trim().normalize('NFC').toLocaleLowerCase('fr');
+}
+export function registerProfiles(profiles,names) {
+ const result=[];
+ for(const name of [...profiles,...names]){
+  const value=name.trim();
+  if(value&&!result.some(p=>profileKey(p)===profileKey(value)))result.push(value);
+ }
+ return result;
+}
+export function restoreProfiles(saved) {
+ // Only migrate historical names if no explicit profile directory exists.
+ return Array.isArray(saved.profiles)?registerProfiles(saved.profiles,[]):registerProfiles([],saved.games.flatMap(g=>g.players));
+}
+export function forgetProfile(data,name) {
+ const key=profileKey(name);
+ return {...data,profiles:data.profiles.filter(p=>profileKey(p)!==key),names:data.names.map(p=>profileKey(p)===key?'':p)};
+}
 export function newGame(names) {
  const players=names.map(n=>n.trim());
  if(players.length<2||players.length>4||players.some(n=>!n)||new Set(players.map(n=>n.toLowerCase())).size!==players.length) throw new Error('Choisissez 2 à 4 prénoms différents.');
