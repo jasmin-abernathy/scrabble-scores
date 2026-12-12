@@ -149,3 +149,11 @@ test('trois passes successives de tous les joueurs',()=>{
  for(let i=0;i<9;i++)g=addTurn(g,{points:0,tiles:[],label:'Passe'});
  assert.equal(summarize(g).blocked,true);assert.equal(summarize(g).bag,81);
 });
+
+import {manualScore} from './game.mjs';
+test('score manuel : bonus de scrabble automatique sans double comptage',()=>{
+ assert.equal(manualScore(24,7),74);
+ assert.equal(manualScore(74,7,true),74);
+ assert.equal(manualScore(24,6),24);
+ assert.throws(()=>manualScore(24,7,true));
+});

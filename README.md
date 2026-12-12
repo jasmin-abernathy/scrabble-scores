@@ -45,3 +45,5 @@ Validation sur Android réel (WebView, clavier, sauvegarde, zone système), expo
 - Contestation du dernier coup, annulation complète si un mot est refusé, pénalité de 5 points pour chaque contestation injustifiée (facultative en famille).
 - Référence ODS 9 et [vérificateur officiel FFSc](https://www.ffscrabble.fr/verificateur-de-mots/) ouvert dans le navigateur. Aucun lexique ODS distribué ni appel automatisé au site. Mode familial avec confirmation des mots, ou vérification locale si l'utilisateur importe son propre lexique autorisé au format TXT (un mot par ligne).
 - APK de test isolée (identifiant temporaire distinct de 0.1.2, certificats de debug CI non stables). Pas de migration automatique des données entre les deux installations.
+
+- Bonus de 50 points automatique à sept jetons en mode manuel, avec option « déjà inclus ».

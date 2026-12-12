@@ -145,3 +145,9 @@ export function contestLast(game,decisions,challenger=summarize(game).active,pen
  const turn=rejected?{player:last.player,points:0,tiles:[],label:'Coup refusé',contested:true,penalties,contestation:decisions}:{...last,contested:true,penalties,contestation:decisions};
  const next={...game,turns:[...game.turns.slice(0,-1),turn]};summarize(next);return next;
 }
+
+export function manualScore(points,count,bonusIncluded=false){
+ if(!Number.isSafeInteger(points)||points<0||points>9999||!Number.isInteger(count)||count<1||count>7)throw new Error('Score ou nombre de jetons invalide.');
+ if(count===7&&bonusIncluded&&points<50)throw new Error('Un score avec bonus inclus doit être d’au moins 50 points.');
+ return points+(count===7&&!bonusIncluded?50:0);
+}
