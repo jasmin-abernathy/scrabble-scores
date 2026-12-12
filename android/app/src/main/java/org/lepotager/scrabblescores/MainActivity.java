@@ -4,6 +4,9 @@ import android.app.Activity;
 import android.content.Intent;
 import android.os.Bundle;
 import android.webkit.WebView;
+import android.webkit.WebChromeClient;
+import android.webkit.ValueCallback;
+import android.net.Uri;
 import android.webkit.WebViewClient;
 import android.webkit.WebResourceRequest;
 import android.webkit.JavascriptInterface;
@@ -12,6 +15,7 @@ import android.view.WindowInsets;
 
 public class MainActivity extends Activity {
  private WebView web;
+ private ValueCallback<Uri[]> fileCallback;
  @Override public void onCreate(Bundle state) {
   super.onCreate(state);
   web=new WebView(this);
@@ -19,11 +23,20 @@ public class MainActivity extends Activity {
   web.getSettings().setJavaScriptEnabled(true);
   web.getSettings().setDomStorageEnabled(true);
   web.getSettings().setAllowFileAccess(false);
-  web.getSettings().setAllowContentAccess(false);
+  web.getSettings().setAllowContentAccess(true);
   web.getSettings().setBlockNetworkLoads(true);
   web.setWebViewClient(new WebViewClient(){
    @Override public boolean shouldOverrideUrlLoading(WebView view, WebResourceRequest request){return true;}
    @Override public boolean shouldOverrideUrlLoading(WebView view,String url){return true;}
+  });
+  web.setWebChromeClient(new WebChromeClient(){
+   @Override public boolean onShowFileChooser(WebView view, ValueCallback<Uri[]> callback, FileChooserParams params){
+    if(fileCallback!=null)fileCallback.onReceiveValue(null);
+    fileCallback=callback;
+    Intent pick=new Intent(Intent.ACTION_OPEN_DOCUMENT);pick.addCategory(Intent.CATEGORY_OPENABLE);pick.setType("text/plain");
+    try{startActivityForResult(pick,501);}catch(android.content.ActivityNotFoundException e){fileCallback.onReceiveValue(null);fileCallback=null;}
+    return true;
+   }
   });
   web.addJavascriptInterface(new NativeShare(),"NativeShare");
   if(android.os.Build.VERSION.SDK_INT>=35)web.setOnApplyWindowInsetsListener((v,insets)->{
@@ -33,7 +46,14 @@ public class MainActivity extends Activity {
   setContentView(web);
   web.loadUrl("file:///android_asset/index.html");
  }
+ @Override protected void onActivityResult(int request,int result,Intent data){
+  super.onActivityResult(request,result,data);
+  if(request==501&&fileCallback!=null){fileCallback.onReceiveValue(result==RESULT_OK&&data!=null&&data.getData()!=null?new Uri[]{data.getData()}:null);fileCallback=null;}
+ }
  public final class NativeShare {
+  @JavascriptInterface public void dictionary(){
+   runOnUiThread(()->{try{startActivity(new Intent(Intent.ACTION_VIEW,Uri.parse("https://www.ffscrabble.fr/verificateur-de-mots/")));}catch(android.content.ActivityNotFoundException e){android.widget.Toast.makeText(MainActivity.this,"Aucun navigateur disponible",android.widget.Toast.LENGTH_LONG).show();}});
+  }
   @JavascriptInterface public void share(String text) {
    if(text==null||text.length()>100000)return;
    runOnUiThread(()->{Intent send=new Intent(Intent.ACTION_SEND);send.setType("text/plain");send.putExtra(Intent.EXTRA_TEXT,text);startActivity(Intent.createChooser(send,"Partager les résultats"));});

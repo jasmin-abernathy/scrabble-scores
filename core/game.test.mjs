@@ -96,3 +96,56 @@ test('prolongement en préfixe, suffixe ou des deux côtés',()=>{
  assert.deepEqual(extensionOffsets('CHAT','CHIEN'),[]);
  assert.deepEqual(extensionOffsets('CHAT','CHAT'),[]);
 });
+
+import {knownWords,boardConnections,extensionCells,crossExtensions,contestLast} from './game.mjs';
+test('sac, chevalets, compteurs manuels et échanges',()=>{
+ let g=newGame(['A','B','C']);
+ assert.equal(summarize(g).bag,81);
+ g=addTurn(g,{points:10,tiles:null,tileCount:4,label:'Score manuel'});
+ g=addTurn(g,{points:6,tiles:['A','B'],label:'AB'});
+ g=addTurn(g,{points:0,tiles:[],label:'Échange'});
+ const s=summarize(g);
+ assert.equal(s.bag,75);assert.deepEqual(s.rackCounts,[7,7,7]);assert.deepEqual(s.placedCounts,[4,2,0]);assert.equal(s.complete,false);
+});
+test('détection du chevalet vidé après épuisement du sac',()=>{
+ let g=newGame(['A','B']);
+ for(let i=0;i<13;i++)g=addTurn(g,{points:12,tiles:null,tileCount:7,label:'Score manuel'});
+ const s=summarize(g);assert.equal(s.bag,0);assert.deepEqual(s.rackCounts,[4,7]);assert.equal(s.finisher,null);
+ g=addTurn(g,{points:9,tiles:null,tileCount:7,label:'Score manuel'});
+ assert.equal(summarize(g).finisher,1);
+ assert.deepEqual(summarize(g).rackCounts,[4,0]);
+ assert.throws(()=>closeGame(g,[['A'],[]],1));
+ assert.deepEqual(closeGame(g,[['A','B','C','D'],[]],1).result.adjustments.map(x=>x.adjustment),[-9,9]);
+});
+test('historique, raccords, joker et prolongement principal ou secondaire',()=>{
+ let g=newGame(['A','B']);
+ const c=l=>({letter:l,tile:l,fresh:true});
+ g=addTurn(g,calculateWords([...'CHAT'].map(l=>({...c(l),tile:l==='H'?'?':l})),[],{opening:true}));
+ g=addTurn(g,calculateWords([...'BRIQUET'].map(c)));
+ const entries=knownWords(g);assert.deepEqual(entries.map(e=>e.text),['CHAT','BRIQUET']);
+ const connections=boardConnections(g,'TABLE');assert.ok(connections.some(m=>m.letter==='T'&&m.text==='CHAT'));assert.ok(connections.some(m=>m.letter==='A'&&m.text==='CHAT'));
+ const main=extensionCells(entries[0],'CHATS',0);
+ assert.deepEqual(main.map(c=>c.fresh),[false,false,false,false,true]);assert.equal(main[1].tile,'?');
+ const options=crossExtensions(g,main,'BRIQUETS');assert.equal(options.length,1);assert.equal(options[0].letter,'S');
+ const cross=[...'BRIQUETS'].map((letter,i)=>({letter,ref:i===7?4:null,...(i===0?{replaces:entries[1].id}:{} )}));
+ g=addTurn(g,calculateWords(main,[cross]));
+ assert.deepEqual(knownWords(g).map(e=>e.text),['CHATS','BRIQUETS']);
+ assert.equal(summarize(g).placedCounts[0],5);
+});
+test('contestation mixte annule tout le coup, conserve la pénalité et restitue le sac',()=>{
+ let g=newGame(['A','B']);
+ const t=calculateWords([...'CHAT'].map(letter=>({letter,tile:letter,fresh:true})),[],{opening:true});
+ g=addTurn(g,t);assert.equal(summarize(g).bag,84);
+ g=contestLast(g,[{word:'CHAT',valid:true},{word:'EXEMPLE',valid:false}]);
+ const s=summarize(g);assert.deepEqual(s.scores,[0,-5]);assert.equal(s.bag,88);assert.deepEqual(s.placedCounts,[0,0]);assert.deepEqual(knownWords(g),[]);assert.equal(s.active,1);assert.equal(isOpeningMove(g),true);
+ assert.throws(()=>contestLast(g,[{word:'CHAT',valid:false}]));
+});
+test('contestation non justifiée conserve le coup et sa consommation',()=>{
+ let g=addTurn(newGame(['A','B']),{points:12,tiles:null,tileCount:3,label:'Score manuel'});
+ g=contestLast(g,[{word:'CHAT',valid:true}]);assert.deepEqual(summarize(g).scores,[12,-5]);assert.equal(summarize(g).bag,85);assert.equal(summarize(g).active,1);
+});
+test('trois passes successives de tous les joueurs',()=>{
+ let g=newGame(['A','B','C']);
+ for(let i=0;i<9;i++)g=addTurn(g,{points:0,tiles:[],label:'Passe'});
+ assert.equal(summarize(g).blocked,true);assert.equal(summarize(g).bag,81);
+});

@@ -35,3 +35,13 @@ Le workflow GitHub Actions construit l'APK de test et la met à disposition en a
 
 ### À vérifier / compléter
 Validation sur Android réel (WebView, clavier, sauvegarde, zone système), exports PDF/PNG/CSV, couleurs personnalisables, chronomètre personnalisé, tests de bout en bout et choix du nom/licence. Le lexique ODS n'est pas inclus. Le calculateur ne vérifie pas le placement exact sur le plateau ni l'admissibilité des mots : ces éléments sont contrôlés par les joueurs.
+
+
+## 0.1.3 — Scrabble Scores FR
+
+- Joueurs réutilisables, compteurs de sac, de chevalet et de jetons posés (identité facultative en mode manuel).
+- Recherche dans les mots enregistrés, raccords proposés et prolongements explicites ; conservation des jokers connus. Sans carte du plateau, les raccords ambigus sont à confirmer. Les anciens tours manuels sans lettres ne fournissent pas de mots ni de données lexicales.
+- Proposition de clôture lorsque le sac et un chevalet sont vides, ou après trois passes consécutives par joueur. Les échanges nécessitent sept jetons dans le sac.
+- Contestation du dernier coup, annulation complète si un mot est refusé, pénalité de 5 points pour chaque contestation injustifiée (facultative en famille).
+- Référence ODS 9 et [vérificateur officiel FFSc](https://www.ffscrabble.fr/verificateur-de-mots/) ouvert dans le navigateur. Aucun lexique ODS distribué ni appel automatisé au site. Mode familial avec confirmation des mots, ou vérification locale si l'utilisateur importe son propre lexique autorisé au format TXT (un mot par ligne).
+- APK de test isolée (identifiant temporaire distinct de 0.1.2, certificats de debug CI non stables). Pas de migration automatique des données entre les deux installations.
