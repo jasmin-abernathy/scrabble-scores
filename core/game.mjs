@@ -23,9 +23,25 @@ export function restoreProfiles(saved) {
  // Only migrate historical names if no explicit profile directory exists.
  return Array.isArray(saved.profiles)?registerProfiles(saved.profiles,[]):registerProfiles([],saved.games.flatMap(g=>g.players));
 }
+export function setPersonalName(data,name) {
+ const value=name.trim();
+ if(value.length>40)throw new Error('Le nom ou pseudonyme doit comporter au plus 40 caractères.');
+ const profiles=registerProfiles(data.profiles,value?[value]:[]);
+ return {...data,profiles,selfName:value?(profiles.find(p=>profileKey(p)===profileKey(value))??value):''};
+}
+export function suggestedPlayers(data) {
+ const names=[...data.names];
+ while(names.length<2)names.push('');
+ const own=data.selfName||'';
+ if(own&&!names.some(n=>profileKey(n)===profileKey(own))){
+  const empty=names.findIndex(n=>!n.trim());
+  names[empty<0?0:empty]=own;
+ }
+ return names;
+}
 export function forgetProfile(data,name) {
  const key=profileKey(name);
- return {...data,profiles:data.profiles.filter(p=>profileKey(p)!==key),names:data.names.map(p=>profileKey(p)===key?'':p)};
+ return {...data,profiles:data.profiles.filter(p=>profileKey(p)!==key),names:data.names.map(p=>profileKey(p)===key?'':p),selfName:profileKey(data.selfName||'')===key?'':data.selfName||''};
 }
 export function newGame(names) {
  const players=names.map(n=>n.trim());
