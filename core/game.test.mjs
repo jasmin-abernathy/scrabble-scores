@@ -9,3 +9,36 @@ test('fin manuelle avec inventaire inconnu',()=>{let g=newGame(['A','B']);g=addT
 test('fin exacte refuse un sac non vide',()=>{assert.throws(()=>closeGame(newGame(['A','B']),[[],['Z']],0));});
 test('saisie de jetons',()=>{assert.deepEqual(parseTiles('é a ?'),['E','A','?']);assert.throws(()=>parseTiles('ABCDEFGH'));});
 test('inventaire rétabli après annulation',()=>{let g=addTurn(newGame(['A','B']),{points:10,tiles:['Z']});g.turns.pop();assert.equal(summarize(g).stock.Z,1);});
+
+test('prolonger CHAT en CHATS : seul le S neuf active la prime',()=>{
+ const base=[...'CHAT'].map(letter=>({letter,tile:letter,fresh:false,letterMultiplier:3,wordMultiplier:3}));
+ for(const [letterMultiplier,wordMultiplier,expected] of [[1,1,10],[2,1,11],[3,1,12],[1,2,20],[1,3,30]]){
+  const result=calculateWords([...base,{letter:'S',tile:'S',fresh:true,letterMultiplier,wordMultiplier}]);
+  assert.equal(result.points,expected);
+  assert.deepEqual(result.tiles,['S']);
+ }
+});
+test('prolongement par le S formant aussi un mot perpendiculaire',()=>{
+ const base=[...'CHAT'].map(letter=>({letter,tile:letter,fresh:false}));
+ const result=calculateWords([...base,{letter:'S',tile:'S',fresh:true,wordMultiplier:3}],[[{letter:'A'},{letter:'S',ref:4}]]);
+ assert.equal(result.points,36); // CHATS x3 = 30, AS x3 = 6.
+ assert.deepEqual(result.tiles,['S']);
+});
+test('prolongement par le S sur lettre triple formant un mot perpendiculaire',()=>{
+ const base=[...'CHAT'].map(letter=>({letter,tile:letter,fresh:false}));
+ const result=calculateWords([...base,{letter:'S',tile:'S',fresh:true,letterMultiplier:3}],[[{letter:'A'},{letter:'S',ref:4}]]);
+ assert.equal(result.points,16); // CHATS = 12, AS = 4.
+ assert.deepEqual(result.tiles,['S']);
+});
+test('prolongement avec un joker déjà posé et une nouvelle prime de mot',()=>{
+ const base=[...'CHAT'].map(letter=>({letter,tile:letter==='H'?'?':letter,fresh:false}));
+ const result=calculateWords([...base,{letter:'S',tile:'S',fresh:true,wordMultiplier:3}]);
+ assert.equal(result.points,18);
+ assert.deepEqual(result.tiles,['S']);
+});
+test('prolongement avec deux primes de mot : multiplication cumulée',()=>{
+ const base=[...'CHAT'].map(letter=>({letter,tile:letter,fresh:false}));
+ const result=calculateWords([{letter:'A',tile:'A',fresh:true,wordMultiplier:2},...base,{letter:'S',tile:'S',fresh:true,wordMultiplier:3}]);
+ assert.equal(result.points,66); // ACHATS = 11, deux primes x6.
+ assert.deepEqual(result.tiles,['A','S']);
+});
