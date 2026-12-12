@@ -16,3 +16,22 @@ Aucun lexique ODS redistribué sans autorisation. Le comptage ne dépend pas d'u
 - Partie bloquée : déduire les chevalets sans bonus. Chevalet vidé et sac vide : transférer les points des autres chevalets au joueur qui termine.
 
 Architecture Android et licence à confirmer. Le moteur initial est indépendant de l'interface. Pas encore d'APK.
+
+
+## Version 0.1.0 — Compteur de lettres
+Première implémentation hors ligne, en français, avec interface originale (HTML/CSS/JS) et conteneur Android WebView natif. Les parties sont sauvegardées sur l'appareil. Aucun compte et aucune permission Internet.
+
+`node --test core/*.test.mjs` lance les tests du moteur.
+`node scripts/build.mjs` génère le bundle du site local (ouvrir web/index.html).
+`node scripts/build.mjs --android` prépare les ressources locales Android.
+Avec JDK 17, SDK Android 35 et Gradle 8.9 : `gradle -p android assembleDebug`.
+Le workflow GitHub Actions construit l'APK de test et la met à disposition en artifact si la compilation réussit.
+
+### Périmètre implémenté
+- 2 à 4 joueurs, chronomètre facultatif, sauvegarde, historique, statistiques, couleurs fixes distinctes par joueur.
+- Comptage manuel avec suivi optionnel, ou assisté avec bonus de lettres et mots, jokers, mots croisés, correction et annulation.
+- Fin de partie : répartition des lettres restantes, transfert de points si chevalet vidé et sac vide, déductions seules si blocage. Si inventaire incomplet, saisie directe et confirmation.
+- Partage des résultats en texte via Android.
+
+### À vérifier / compléter
+Validation sur Android réel (WebView, clavier, sauvegarde, zone système), exports PDF/PNG/CSV, couleurs personnalisables, chronomètre personnalisé, tests de bout en bout et choix du nom/licence. Le lexique ODS n'est pas inclus. Le calculateur ne vérifie pas le placement exact sur le plateau ni l'admissibilité des mots : ces éléments sont contrôlés par les joueurs.

@@ -1,0 +1,6 @@
+web/bundle.js
+android/app/src/main/assets/
+android/.gradle/
+android/**/build/
+android/local.properties
+*.apk

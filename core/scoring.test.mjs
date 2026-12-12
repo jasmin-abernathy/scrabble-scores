@@ -11,3 +11,4 @@ test('répartition incomplète refusée',()=>assert.throws(()=>finish({scores:[0
 test('joker et ancienne case premium',()=>assert.equal(scoreMove([[{tile:'Z',fresh:false,letterMultiplier:3},{tile:'?',fresh:true,id:'a',wordMultiplier:2}]]),20));
 test('bonus sept jetons',()=>assert.equal(scoreMove([Array.from({length:7},(_,i)=>({tile:'A',fresh:true,id:String(i)}))]),57));
 test('lettre nouvelle partagée entre deux mots',()=>assert.equal(scoreMove([[{tile:'A',fresh:true,id:'a',letterMultiplier:2},{tile:'B'}],[{tile:'A',fresh:true,id:'a',letterMultiplier:2},{tile:'C'}]]),10));
+

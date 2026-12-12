@@ -40,3 +40,4 @@ export function scoreMove(words){
  if(fresh.size<1||fresh.size>7) throw new Error('Nombre de jetons posés invalide');
  return total+(fresh.size===7?50:0);
 }
+

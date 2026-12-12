@@ -1,0 +1,11 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {TILES} from './scoring.mjs';
+import {newGame,addTurn,summarize,calculateWords,closeGame,parseTiles} from './game.mjs';
+test('tour manuel incomplet puis suivi exact',()=>{let g=newGame(['A','B']);g=addTurn(g,{points:12,tiles:null});g=addTurn(g,{points:10,tiles:['Z']});assert.deepEqual(summarize(g).scores,[12,10]);assert.equal(summarize(g).complete,false);assert.equal(summarize(g).stock.Z,0);});
+test('mot croisé partageant une case premium',()=>{const p=[{letter:'A',tile:'A',fresh:true,wordMultiplier:2},{letter:'B',tile:'B',fresh:false}];const r=calculateWords(p,[[{letter:'A',ref:0},{letter:'S'}]]);assert.equal(r.points,12);assert.deepEqual(r.tiles,['A']);});
+test('joker existant et nouvelle lettre',()=>{const r=calculateWords([{letter:'Z',tile:'?',fresh:false},{letter:'A',tile:'A',fresh:true}]);assert.equal(r.points,1);});
+test('fin manuelle avec inventaire inconnu',()=>{let g=newGame(['A','B']);g=addTurn(g,{points:5,tiles:null});assert.deepEqual(closeGame(g,[[],['Z']],0).result.adjustments.map(r=>r.total),[15,-10]);});
+test('fin exacte refuse un sac non vide',()=>{assert.throws(()=>closeGame(newGame(['A','B']),[[],['Z']],0));});
+test('saisie de jetons',()=>{assert.deepEqual(parseTiles('é a ?'),['E','A','?']);assert.throws(()=>parseTiles('ABCDEFGH'));});
+test('inventaire rétabli après annulation',()=>{let g=addTurn(newGame(['A','B']),{points:10,tiles:['Z']});g.turns.pop();assert.equal(summarize(g).stock.Z,1);});

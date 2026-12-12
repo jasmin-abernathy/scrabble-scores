@@ -16,3 +16,4 @@ Choisir chevalet vidé avec sac vide, ou partie bloquée. Si inventaire complet,
 
 ## État
 Spécification de parcours, pas encore interface implémentée ni APK compilée.
+

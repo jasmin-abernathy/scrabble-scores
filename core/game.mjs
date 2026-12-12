@@ -1,0 +1,65 @@
+import {TILES,remaining,finish,scoreMove} from './scoring.mjs';
+
+export function normalizeWord(value) {
+ return String(value).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toUpperCase().replace(/[^A-Z]/g,'');
+}
+export function parseTiles(value) {
+ const raw=String(value).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toUpperCase().replace(/[ ,;\s]/g,'');
+ if(!/^[A-Z?]*$/.test(raw)||raw.length>7) throw new Error('Saisissez au maximum sept lettres (joker : ?).');
+ return [...raw];
+}
+export function newGame(names) {
+ const players=names.map(n=>n.trim());
+ if(players.length<2||players.length>4||players.some(n=>!n)||new Set(players.map(n=>n.toLowerCase())).size!==players.length) throw new Error('Choisissez 2 à 4 prénoms différents.');
+ return {id:Date.now().toString(36),date:new Date().toISOString(),players,turns:[],result:null};
+}
+export function summarize(game) {
+ const scores=game.players.map(()=>0),placed=[];
+ let complete=true;
+ for(const turn of game.turns){
+  scores[turn.player]+=turn.points;
+  if(turn.tiles===null) complete=false;else placed.push(...turn.tiles);
+ }
+ return {scores,placed,stock:remaining(placed),complete,active:game.turns.length%game.players.length};
+}
+export function addTurn(game,turn) {
+ if(game.result) throw new Error('La partie est terminée.');
+ if(!Number.isSafeInteger(turn.points)||turn.points<0||turn.points>9999) throw new Error('Score invalide.');
+ if(turn.tiles!==null&&(!Array.isArray(turn.tiles)||turn.tiles.length>7)) throw new Error('Jetons invalides.');
+ const next={...game,turns:[...game.turns,{...turn,player:summarize(game).active}]};
+ summarize(next);
+ return next;
+}
+// Shared references in secondary words are indexes into the primary word.
+export function calculateWords(primary,secondary=[]) {
+ if(!primary.length) throw new Error('Saisissez le mot principal.');
+ const cells=primary.map((c,i)=>({...c,id:'p'+i}));
+ const words=[cells,...secondary.map(word=>{
+  const used=new Set();
+  return word.map(c=>{
+   if(c.ref==null)return {tile:c.blank?'?':c.letter,fresh:false};
+   const target=cells[c.ref];
+   if(!target||!target.fresh||target.letter!==c.letter||used.has(c.ref))throw new Error('Association de lettre croisée invalide.');
+   used.add(c.ref);return target;
+  });
+ })];
+ if(words.slice(1).some(w=>w.length<2||!w.some(c=>c.fresh)))throw new Error('Chaque mot secondaire doit utiliser au moins un nouveau jeton.');
+ const points=scoreMove(words);
+ return {points,tiles:cells.filter(c=>c.fresh).map(c=>c.tile),label:[primary.map(c=>c.letter).join(''),...secondary.map(w=>w.map(c=>c.letter).join(''))].join(' / ')};
+}
+export function closeGame(game,racks,finisher=null) {
+ const {scores,placed,stock,complete}=summarize(game);
+ if(racks.length!==scores.length||racks.some(r=>r.length>7))throw new Error('Chevalets invalides.');
+ if(finisher!==null&&(!Number.isInteger(finisher)||!racks[finisher]||racks[finisher].length))throw new Error('Le joueur qui termine doit avoir un chevalet vide.');
+ const leftover=remaining([...placed,...racks.flat()]);
+ let adjustments;
+ if(complete){
+  const bag=Object.entries(leftover).flatMap(([t,n])=>Array(n).fill(t));
+  adjustments=finish({scores,placed,racks,bag,finisher});
+ }else{
+  // Unknown played tiles: verify upper bounds but do not infer the bag.
+  const costs=racks.map(r=>r.reduce((s,t)=>s+TILES[t][1],0));
+  adjustments=scores.map((score,i)=>{const adjustment=i===finisher?costs.reduce((a,b)=>a+b,0):-costs[i];return{score,adjustment,total:score+adjustment};});
+ }
+ return {...game,result:{racks,finisher,adjustments,complete}};
+}
