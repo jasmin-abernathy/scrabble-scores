@@ -187,3 +187,18 @@ test('fin mixte : lettres réelles saisies, inventaire partiel et jokers',()=>{
  assert.deepEqual(result.adjustments.map(x=>x.total),[3,3]);
  assert.throws(()=>closeGame(g,[parseTiles('ZZAEIOU'),racks[1]]));
 });
+
+import {setPersonalName,suggestedPlayers} from './game.mjs';
+test('profil personnel : enregistré, identifié et proposé sans toucher aux parties',()=>{
+ const old={profiles:['Papa'],names:['','Papa'],games:[{players:['Papa','Autre']}]};
+ const next=setPersonalName(old,' Jasmin ');
+ assert.equal(next.selfName,'Jasmin');
+ assert.deepEqual(next.profiles,['Papa','Jasmin']);
+ assert.deepEqual(suggestedPlayers(next),['Jasmin','Papa']);
+ assert.deepEqual(next.games,old.games);
+ assert.deepEqual(suggestedPlayers({...next,names:['Papa','Jasmin']}),['Papa','Jasmin']);
+ assert.deepEqual(suggestedPlayers({...next,names:['Papa','Autre']}),['Jasmin','Autre']);
+ assert.equal(forgetProfile(next,'Jasmin').selfName,'');
+ assert.equal(setPersonalName(next,'').selfName,'');
+ assert.deepEqual(setPersonalName(next,'').profiles,next.profiles);
+});
