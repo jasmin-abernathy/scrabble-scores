@@ -11,6 +11,18 @@ const {pathToFileURL}=require('node:url');
   await p.getByRole('button',{name:'Nouvelle partie',exact:true}).click();
   await p.locator('#name0').fill('Jasmin');await p.locator('#name1').fill('Papa');
   await p.getByRole('button',{name:'Commencer la partie'}).click();
+  const layout=await p.evaluate(()=>{
+   const actions=['pass','exchange','undo','contest','dictionary'];
+   const el=a=>document.querySelector('[data-act="'+a+'"]');
+   const rect=a=>el(a).getBoundingClientRect();
+   const detail=actions.slice(2).map(a=>({top:rect(a).top,bottom:rect(a).bottom,width:rect(a).width}));
+   return {finish:rect('finish').bottom,pass:rect('pass').top,exchange:rect('exchange').top,form:rect('mode:manual').top,detail,width:document.querySelector('.turn-detail-actions').getBoundingClientRect().width,colors:actions.map(a=>getComputedStyle(el(a)).backgroundColor)};
+  });
+  assert.ok(layout.finish<layout.pass&&layout.pass===layout.exchange&&layout.pass<layout.form);
+  assert.equal(new Set(layout.colors).size,5);
+  assert.ok(layout.detail.every(d=>Math.abs(d.width-layout.width)<1));
+  assert.ok(layout.detail[1].top>=layout.detail[0].bottom&&layout.detail[2].top>=layout.detail[1].bottom);
+
   await p.getByRole('button',{name:'Calcul par mots'}).click();
   await p.locator('#word').fill('CHAT');
   assert.equal(await p.locator('#preview').innerText(),'18 points');
