@@ -1,24 +1,41 @@
-# Scrabble Scores (nom de travail)
+# Scrabble Scores FR / EN
 
-Application Android indépendante de comptage pour les parties physiques de Scrabble francophone. Hors ligne, sans compte ni publicité. Interface à définir avec Jasmin à partir de captures de référence, sans reprendre le code ou les ressources propriétaires.
+Un compteur indépendant pour les parties physiques de Scrabble, créé par **Jasmin Lévêque (Le Potager du Web)**. Android, hors ligne pour le comptage, sans compte ni publicité.
 
-## Références
+## Editions / Éditions
+
+| Édition | Branche | Règles | Distribution |
+|---|---|---|---|
+| Français 0.1.4 | [main](https://github.com/jasmin-abernathy/scrabble-scores/tree/main) | 102 jetons, ODS 9 | [APK FR signée](https://app.lepotager.org/downloads/scrabble-scores-fr/Scrabble-Scores-FR.apk) |
+| English 0.1.0 | [edition-en](https://github.com/jasmin-abernathy/scrabble-scores/tree/edition-en) | 100 tiles, CSW24 | [Signed EN APK](https://app.lepotager.org/downloads/scrabble-scores-en/Scrabble-Scores-EN.apk) |
+
+Les branches sont autonomes (moteur JavaScript, interface web, conteneur Android WebView) ; pas de compilation commune entre langues. Les deux installations ont des données et identifiants Android distincts. La branche `dev/0.1.4` est une ancienne branche de développement FR.
+
+**Créer une version dans votre langue / Build a version in your language:** [Guide de localisation FR/EN](docs/LOCALIZATION.md). Forks et contributions bienvenus. Le code et la documentation sont sous [licence MIT](LICENSE) : usage, adaptation et redistribution libres, y compris commerciaux, avec conservation de la notice de copyright et de la licence. Crédit : Jasmin Lévêque (Le Potager du Web). Les marques et lexiques tiers ne sont pas couverts. Aucune affiliation officielle avec Scrabble.
+
+## Architecture et démarrage rapide
+
+`core/` : moteur des règles et tests ; `web/` : interface, données locales et vérificateur externe ; `android/` : application Android ; `scripts/` : bundle et tests d'interface ; `.github/workflows/` : CI.
+
+```sh
+node --test core/*.test.mjs
+node scripts/build.mjs
+node scripts/build.mjs --android
+gradle -p android assembleDebug
+```
+
+Prérequis : Node 22, JDK 17, Gradle 8.9, SDK Android 35. Pour une release signée, suivez le guide ; aucune clé privée dans Git. Les APK existantes sont distribuées sur [app.lepotager.org](https://app.lepotager.org/). Voir [SECURITY.md](SECURITY.md).
+
+## Références FR
 - [ODS, mots autorisés (FFSc)](https://www.ffsc.fr/initiation.php?page=mots-autorises) : ODS 9 en vigueur depuis janvier 2024.
-- [Règlements classiques FFSc](https://www.ffsc.fr/classique.php?page=reglements) : version du 1er septembre 2026.
+- [Règlements classiques FFSc](https://www.ffsc.fr/classique.php?page=reglements).
+- [Vérificateur FFSc](https://www.ffscrabble.fr/verificateur-de-mots/).
 
-Aucun lexique ODS redistribué sans autorisation. Le comptage ne dépend pas d'un dictionnaire.
+Aucun lexique propriétaire redistribué. Le comptage ne dépend pas du dictionnaire ; la validité du mot est décidée par les joueurs ou vérifiée à l'extérieur.
 
-## V1
-- 2 à 4 joueurs, historique modifiable, sauvegarde locale.
-- Saisie des mots, distinction des jetons nouvellement posés et déjà présents, jokers et multiplicateurs.
-- Inventaire des 102 jetons invisible pendant le jeu, recalculé après correction.
-- Fin du jeu : répartir les jetons non posés entre chevalets et sac, vérifier la cohérence, calculer les ajustements et le classement.
-- Partie bloquée : déduire les chevalets sans bonus. Chevalet vidé et sac vide : transférer les points des autres chevalets au joueur qui termine.
+## Historique des versions françaises
 
-Architecture Android et licence à confirmer. Le moteur initial est indépendant de l'interface. Pas encore d'APK.
-
-
-## Version 0.1.0 — Compteur de lettres
+### Version 0.1.0 — Compteur de lettres
 Première implémentation hors ligne, en français, avec interface originale (HTML/CSS/JS) et conteneur Android WebView natif. Les parties sont sauvegardées sur l'appareil. Aucun compte et aucune permission Internet.
 
 `node --test core/*.test.mjs` lance les tests du moteur.
@@ -34,10 +51,10 @@ Le workflow GitHub Actions construit l'APK de test et la met à disposition en a
 - Partage des résultats en texte via Android.
 
 ### À vérifier / compléter
-Validation sur Android réel (WebView, clavier, sauvegarde, zone système), exports PDF/PNG/CSV, couleurs personnalisables, chronomètre personnalisé, tests de bout en bout et choix du nom/licence. Le lexique ODS n'est pas inclus. Le calculateur ne vérifie pas le placement exact sur le plateau ni l'admissibilité des mots : ces éléments sont contrôlés par les joueurs.
+Validation sur Android réel (WebView, clavier, sauvegarde, zone système), exports PDF/PNG/CSV, couleurs personnalisables, chronomètre personnalisé, tests de bout en bout (état historique à cette version). Le lexique ODS n'est pas inclus. Le calculateur ne vérifie pas le placement exact sur le plateau ni l'admissibilité des mots : ces éléments sont contrôlés par les joueurs.
 
 
-## 0.1.3 — Scrabble Scores FR
+### 0.1.3 — Scrabble Scores FR
 
 - Joueurs réutilisables, compteurs de sac, de chevalet et de jetons posés (identité facultative en mode manuel).
 - Recherche dans les mots enregistrés, raccords proposés et prolongements explicites ; conservation des jokers connus. Sans carte du plateau, les raccords ambigus sont à confirmer. Les anciens tours manuels sans lettres ne fournissent pas de mots ni de données lexicales.
@@ -49,7 +66,7 @@ Validation sur Android réel (WebView, clavier, sauvegarde, zone système), expo
 - Bonus de 50 points automatique à sept jetons en mode manuel, avec option « déjà inclus ».
 
 
-## 0.1.4 — première version de distribution
+### 0.1.4 — première version de distribution
 
 - Actions Passer/Échanger au-dessus de la saisie ; autres actions en pleine largeur et colorées.
 - Paramètres : profil personnel et pseudonyme réutilisé, enregistrement automatique et suppression volontaire des joueurs sans effacer les parties.

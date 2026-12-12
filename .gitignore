@@ -11,3 +11,17 @@ release-signing/
 *.p12
 *.jks
 *.keystore
+
+# Generated distribution files and local credentials
+/web/LICENSE
+/artifact/
+/release-package/
+*.apk.idsig
+*.aab
+*.pem
+*.key
+*.pfx
+.env
+.env.*
+!/.env.example
+**/*-password.txt
