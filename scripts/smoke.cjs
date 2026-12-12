@@ -86,7 +86,14 @@ const {pathToFileURL}=require('node:url');
   assert.match(await p.locator('main').innerText(),/ODS 9/);
   await p.getByRole('button',{name:'Joueurs enregistrés'}).click();
   assert.match(await p.locator('main').innerText(),/Jasmin/);
+  await p.locator('[data-act="profile-remove:1"]').click();
+  await p.locator('#profile-remove-confirm').click();
+  assert.equal(await p.locator('main strong').filter({hasText:'Papa'}).count(),0);
+  await p.reload();
+  await p.getByRole('button',{name:'Joueurs enregistrés'}).click();
+  assert.equal(await p.locator('main strong').filter({hasText:'Papa'}).count(),0);
   await p.locator('#home').click();
+
   await p.getByRole('button',{name:'Historique des parties'}).click();
   await p.getByRole('button',{name:/Jasmin \/ Papa/}).click();
   assert.match(await p.locator('main').innerText(),/37 points/);
