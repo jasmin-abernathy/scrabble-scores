@@ -54,6 +54,9 @@ public class MainActivity extends Activity {
   @JavascriptInterface public void dictionary(){
    runOnUiThread(()->{try{startActivity(new Intent(Intent.ACTION_VIEW,Uri.parse("https://www.ffscrabble.fr/verificateur-de-mots/")));}catch(android.content.ActivityNotFoundException e){android.widget.Toast.makeText(MainActivity.this,"Aucun navigateur disponible",android.widget.Toast.LENGTH_LONG).show();}});
   }
+  @JavascriptInterface public void donation(){
+   runOnUiThread(()->{try{startActivity(new Intent(Intent.ACTION_VIEW,Uri.parse("https://revolut.me/jasumino")));}catch(android.content.ActivityNotFoundException e){android.widget.Toast.makeText(MainActivity.this,"Aucun navigateur disponible",android.widget.Toast.LENGTH_LONG).show();}});
+  }
   @JavascriptInterface public void share(String text) {
    if(text==null||text.length()>100000)return;
    runOnUiThread(()->{Intent send=new Intent(Intent.ACTION_SEND);send.setType("text/plain");send.putExtra(Intent.EXTRA_TEXT,text);startActivity(Intent.createChooser(send,"Partager les résultats"));});
