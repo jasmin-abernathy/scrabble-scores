@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {TILES} from './scoring.mjs';
-import {newGame,addTurn,summarize,calculateWords,closeGame,parseTiles} from './game.mjs';
+import {newGame,addTurn,summarize,calculateWords,closeGame,parseTiles,isOpeningMove} from './game.mjs';
 test('tour manuel incomplet puis suivi exact',()=>{let g=newGame(['A','B']);g=addTurn(g,{points:12,tiles:null});g=addTurn(g,{points:10,tiles:['Z']});assert.deepEqual(summarize(g).scores,[12,10]);assert.equal(summarize(g).complete,false);assert.equal(summarize(g).stock.Z,0);});
 test('mot croisé partageant une case premium',()=>{const p=[{letter:'A',tile:'A',fresh:true,wordMultiplier:2},{letter:'B',tile:'B',fresh:false}];const r=calculateWords(p,[[{letter:'A',ref:0},{letter:'S'}]]);assert.equal(r.points,12);assert.deepEqual(r.tiles,['A']);});
 test('joker existant et nouvelle lettre',()=>{const r=calculateWords([{letter:'Z',tile:'?',fresh:false},{letter:'A',tile:'A',fresh:true}]);assert.equal(r.points,1);});
@@ -41,4 +41,32 @@ test('prolongement avec deux primes de mot : multiplication cumulée',()=>{
  const result=calculateWords([{letter:'A',tile:'A',fresh:true,wordMultiplier:2},...base,{letter:'S',tile:'S',fresh:true,wordMultiplier:3}]);
  assert.equal(result.points,66); // ACHATS = 11, deux primes x6.
  assert.deepEqual(result.tiles,['A','S']);
+});
+
+
+test('premier mot : doublement automatique ou case centrale déjà sélectionnée',()=>{
+ const cells=[...'CHAT'].map(letter=>({letter,tile:letter,fresh:true}));
+ assert.equal(calculateWords(cells,[],{opening:true}).points,18);
+ assert.equal(calculateWords([{...cells[0],wordMultiplier:2},...cells.slice(1)],[],{opening:true}).points,18);
+ assert.equal(calculateWords([{...cells[0],letterMultiplier:2},...cells.slice(1)],[],{opening:true}).points,24);
+ assert.equal(calculateWords(cells).points,9);
+});
+test('premier scrabble : 50 points après le doublement',()=>{
+ const cells=[...'JARDINS'].map(letter=>({letter,tile:letter,fresh:true}));
+ assert.equal(calculateWords(cells,[],{opening:true}).points,80);
+});
+test('ouverture après passe ou échange mais pas après un mot manuel sans suivi',()=>{
+ let g=newGame(['A','B']);
+ assert.equal(isOpeningMove(g),true);
+ g=addTurn(g,{points:0,tiles:[],label:'Passe'});
+ g=addTurn(g,{points:0,tiles:[],label:'Échange'});
+ assert.equal(isOpeningMove(g),true);
+ g=addTurn(g,{points:0,tiles:null,label:'Score manuel'});
+ assert.equal(isOpeningMove(g),false);
+});
+test('premier mot refuse les primes de mot impossibles et les raccords',()=>{
+ const cells=[...'CHAT'].map(letter=>({letter,tile:letter,fresh:true}));
+ assert.throws(()=>calculateWords([{...cells[0],wordMultiplier:3},...cells.slice(1)],[],{opening:true}));
+ assert.throws(()=>calculateWords([{...cells[0],fresh:false},...cells.slice(1)],[],{opening:true}));
+ assert.throws(()=>calculateWords(cells,[[{letter:'C',ref:0},{letter:'A'}]],{opening:true}));
 });

@@ -31,9 +31,22 @@ export function addTurn(game,turn) {
  return next;
 }
 // Shared references in secondary words are indexes into the primary word.
-export function calculateWords(primary,secondary=[]) {
+export function isOpeningMove(game) {
+ return game.turns.every(t=>Array.isArray(t.tiles)&&t.tiles.length===0&&['Passe','Échange'].includes(t.label));
+}
+export function calculateWords(primary,secondary=[],{opening=false}={}) {
  if(primary.length<2) throw new Error('Saisissez un mot principal d’au moins deux lettres.');
  const cells=primary.map((c,i)=>({...c,id:'p'+i}));
+ if(opening){
+  if(cells.some(c=>!c.fresh)||secondary.length)throw new Error('Le premier mot doit être entièrement nouveau, sans mot croisé.');
+  const premium=cells.filter(c=>(c.wordMultiplier??1)>1);
+  if(premium.length>1||premium.some(c=>c.wordMultiplier!==2||(c.letterMultiplier??1)!==1))throw new Error('Seule la case centrale compte double au premier coup.');
+  if(!premium.length){
+   const center=cells.find(c=>(c.letterMultiplier??1)===1);
+   if(!center)throw new Error('Laissez une lettre sans prime pour la case centrale.');
+   center.wordMultiplier=2;
+  }
+ }
  const words=[cells,...secondary.map(word=>{
   const used=new Set();
   return word.map(c=>{
@@ -63,3 +76,4 @@ export function closeGame(game,racks,finisher=null) {
  }
  return {...game,result:{racks,finisher,adjustments,complete}};
 }
+
