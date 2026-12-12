@@ -32,7 +32,7 @@ export function addTurn(game,turn) {
 }
 // Shared references in secondary words are indexes into the primary word.
 export function calculateWords(primary,secondary=[]) {
- if(!primary.length) throw new Error('Saisissez le mot principal.');
+ if(primary.length<2) throw new Error('Saisissez un mot principal d’au moins deux lettres.');
  const cells=primary.map((c,i)=>({...c,id:'p'+i}));
  const words=[cells,...secondary.map(word=>{
   const used=new Set();

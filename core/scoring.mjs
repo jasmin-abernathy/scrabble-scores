@@ -5,7 +5,7 @@ export const TILES = Object.freeze(Object.fromEntries(Object.entries({
 export function remaining(placed) {
  const stock=Object.fromEntries(Object.entries(TILES).map(([k,v])=>[k,v[0]]));
  for(const tile of placed){
-  if(!Object.hasOwn(stock,tile)||stock[tile]===0) throw new Error('Jeton invalide ou excédentaire');
+  if(!Object.prototype.hasOwnProperty.call(stock,tile)||stock[tile]===0) throw new Error('Jeton invalide ou excédentaire');
   stock[tile]--;
  }
  return stock;
@@ -26,7 +26,7 @@ export function scoreMove(words){
  const total=words.reduce((sum,word)=>{
  let points=0,mult=1;
  for(const cell of word){
- if(!Object.hasOwn(TILES,cell.tile)) throw new Error('Jeton inconnu');
+ if(!Object.prototype.hasOwnProperty.call(TILES,cell.tile)) throw new Error('Jeton inconnu');
  if(cell.fresh){
  if(typeof cell.id!=='string'||!cell.id) throw new Error('Identifiant de case requis');
  fresh.add(cell.id);
