@@ -1,4 +1,4 @@
-# Scrabble Scores EN
+# LettroScore EN
 
 Original project by **Jasmin Lévêque (Le Potager du Web)** — [MIT License](LICENSE). Free to use, adapt and redistribute, including commercially, while retaining the copyright and license notice. Independent app; third-party trademarks and dictionaries are not licensed here.
 
@@ -6,7 +6,11 @@ This is the self-contained English edition on the `edition-en` branch. The Frenc
 
 [Download the signed EN APK](https://app.lepotager.org/downloads/scrabble-scores-en/Scrabble-Scores-EN.apk) · [English project page](https://app.lepotager.org/en/projects/scrabble-scores-en/) · [Security](SECURITY.md).
 
-Independent offline Android scorekeeper for physical English-language Scrabble games, 2–4 players. Separate app from Scrabble Scores FR (package org.lepotager.scrabblescores.en.app).
+Independent offline Android scorekeeper for physical English-language Scrabble games, 2–4 players. Separate app from LettroScore FR (package org.lepotager.scrabblescores.en.app).
+
+## English edition 0.1.1
+
+The visible product name is now LettroScore EN. Scoring and local storage are unchanged. The previously distributed signed APK link remains valid for 0.1.0 until a newly signed 0.1.1 APK is published.
 
 ## English edition 0.1.0
 

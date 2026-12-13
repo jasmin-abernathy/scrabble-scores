@@ -1,6 +1,6 @@
 # Créer une édition dans votre langue / Create an edition in your language
 
-Projet original / Original project: **Jasmin Lévêque (Le Potager du Web)** — [jasmin-abernathy](https://github.com/jasmin-abernathy), [site](https://app.lepotager.org/). License: [MIT](../LICENSE).
+LettroScore — projet original / Original project: **Jasmin Lévêque (Le Potager du Web)** — [jasmin-abernathy](https://github.com/jasmin-abernathy), [site](https://app.lepotager.org/). License: [MIT](../LICENSE).
 
 [English instructions](#english-instructions) · [Instructions françaises](#instructions-françaises)
 
@@ -12,8 +12,8 @@ Le dépôt n'est pas encore un moteur multilingue paramétrable en un fichier : 
 
 | Branche | Édition | Jetons | Lexique de référence |
 |---|---|---:|---|
-| `main` | FR 0.1.4 | 102 | ODS 9, Larousse / FFSc |
-| `edition-en` | EN 0.1.0 | 100 | Collins Scrabble Words, CSW24 |
+| `main` | FR 0.1.5 | 102 | ODS 9, Larousse / FFSc |
+| `edition-en` | EN 0.1.1 | 100 | Collins Scrabble Words, CSW24 |
 
 Faites un fork du dépôt (décochez « Copy the main branch only » pour récupérer aussi l'anglais), puis clonez **votre fork** (remplacez VOTRE-COMPTE). Par exemple pour une édition espagnole :
 
@@ -81,7 +81,7 @@ Le moteur actuel utilise `normalizeWord()` et `parseTiles()`, des expressions [A
 
 ### 6. Identité et compilation
 
-Choisissez un identifiant Android sous votre propre espace de noms (ex. `org.example.scrabblescores.es`), une clé localStorage distincte, un label et des versions propres. Les installations FR/EN sont séparées et leurs parties ne doivent pas être réinterprétées avec une autre table. Conservez le namespace Java et le chemin de `MainActivity.java` ensemble si vous les renommez. Remplacez ou retirez le bouton de don si vous le souhaitez ; ne le présentez jamais comme un soutien à votre propre projet tant qu'il pointe vers le créateur original.
+Choisissez un identifiant Android sous votre propre espace de noms (ex. `org.example.lettroscore.es`), une clé localStorage distincte, un label et des versions propres. Les identifiants et clés de stockage des éditions existantes sont historiques : conserver ceux-ci pour ne pas perdre l’historique et la continuité des mises à jour. Les installations FR/EN sont séparées et leurs parties ne doivent pas être réinterprétées avec une autre table. Conservez le namespace Java et le chemin de `MainActivity.java` ensemble si vous les renommez. Remplacez ou retirez le bouton de don si vous le souhaitez ; ne le présentez jamais comme un soutien à votre propre projet tant qu'il pointe vers le créateur original.
 
 Prérequis : Node.js 22, JDK 17, Gradle 8.9, SDK Android 35 et Build Tools 35.0.0. Depuis la racine :
 
@@ -104,9 +104,9 @@ keytool -genkeypair -keystore /chemin/prive/edition-es.p12 -storetype PKCS12 \
   -alias edition-es -keyalg RSA -keysize 3072 -validity 10000
 # Exécuter zipalign sur l'APK non signé, puis :
 apksigner sign --ks /chemin/prive/edition-es.p12 --ks-key-alias edition-es \
-  --out Scrabble-Scores-ES.apk app-release-aligned-unsigned.apk
-apksigner verify --verbose --print-certs Scrabble-Scores-ES.apk
-sha256sum Scrabble-Scores-ES.apk
+  --out LettroScore-ES.apk app-release-aligned-unsigned.apk
+apksigner verify --verbose --print-certs LettroScore-ES.apk
+sha256sum LettroScore-ES.apk
 ```
 
 La clé, son mot de passe et toute information personnelle restent privés ; ne demandez jamais les clés FR/EN. Gardez le même identifiant et le même certificat pour vos mises à jour, en incrémentant versionCode. Testez l'installation et la mise à jour sur un vrai appareil. Publiez uniquement sur votre propre canal de diffusion, distinct des téléchargements officiels du créateur, avec la checksum, la version et le lien vers votre fork.

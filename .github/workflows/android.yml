@@ -39,6 +39,6 @@ jobs:
           sha256sum release-package/*.apk release-package/*.jar
       - uses: actions/upload-artifact@v4
         with:
-          name: scrabble-scores-en-release-unsigned
+          name: lettroscore-en-release-unsigned
           path: release-package/
           if-no-files-found: error
