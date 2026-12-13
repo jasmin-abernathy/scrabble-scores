@@ -1,0 +1,12 @@
+LettroScore FR accompagne les parties physiques de jeux de lettres francophones, notamment les parties de Scrabble. Ce n'est pas un jeu de plateau virtuel ni une application officielle de la marque.
+
+• De 2 à 4 joueurs, chronomètre facultatif, profils et historique.
+• Saisie manuelle ou calcul assisté des points, primes, jokers et raccords.
+• Suivi facultatif du sac de 102 jetons et des chevalets.
+• Contestation, correction des tours, décompte final des lettres et classement.
+• Sauvegarde locale des parties et partage des résultats.
+• Vérification de mots dans une liste TXT fournie par l'utilisateur ou via un vérificateur externe ouvert dans le navigateur.
+
+Le calcul fonctionne sans Internet, sans compte, sans publicité et sans télémétrie. Aucun dictionnaire commercial n'est inclus : la validité des mots et le placement sur le plateau restent à confirmer par les joueurs.
+
+Logiciel libre sous licence MIT, créé par Jasmin Lévêque (Le Potager du Web). Édition française. Application indépendante, sans affiliation avec les titulaires des marques citées.

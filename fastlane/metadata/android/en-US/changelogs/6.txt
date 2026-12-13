@@ -1,0 +1,1 @@
+First F-Droid candidate: LettroScore FR name, distribution metadata and source-based build recipe. Scoring and local saves are unchanged.

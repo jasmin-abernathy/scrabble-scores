@@ -1,0 +1,11 @@
+LettroScore FR is an independent scorekeeper for physical French-language letter-tile board games, including Scrabble. This edition has a French interface and the French 102-tile ruleset. It is not a virtual board game or an official branded app.
+
+• Two to four players, optional timer, profiles and game history.
+• Manual or assisted scoring with premiums, blank tiles and word extensions.
+• Optional bag and rack tracking, turn correction, challenges and end-game scoring.
+• Local game saves and Android result sharing.
+• User-provided local TXT word lists or an external word checker opened in the browser.
+
+Scoring works offline without an account, ads or telemetry. No proprietary dictionary is bundled. Word validity and board placement are confirmed by the players.
+
+MIT-licensed free software by Jasmin Lévêque (Le Potager du Web). Not affiliated with the owners of any referenced trademarks.

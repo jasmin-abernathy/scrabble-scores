@@ -1,0 +1,34 @@
+Categories:
+  - Board Game
+License: MIT
+AuthorName: Jasmin Lévêque (Le Potager du Web)
+WebSite: https://app.lepotager.org/
+SourceCode: https://github.com/jasmin-abernathy/scrabble-scores
+IssueTracker: https://github.com/jasmin-abernathy/scrabble-scores/issues
+Changelog: https://github.com/jasmin-abernathy/scrabble-scores/blob/main/README.md
+Donate: https://revolut.me/jasumino
+
+AutoName: LettroScore FR
+
+RepoType: git
+Repo: https://github.com/jasmin-abernathy/scrabble-scores.git
+
+Builds:
+  - versionName: 0.1.5
+    versionCode: 6
+    commit: 84fea37a3ee89695c78c5098e0ffaf470383f08d
+    subdir: android/app
+    sudo:
+      - apt-get update
+      - apt-get install -y --no-install-recommends nodejs
+    gradle:
+      - yes
+    prebuild:
+      - cd ../..
+      - node scripts/build.mjs --android
+      - node --check web/bundle.js
+
+AutoUpdateMode: None
+UpdateCheckMode: None
+CurrentVersion: 0.1.5
+CurrentVersionCode: 6
