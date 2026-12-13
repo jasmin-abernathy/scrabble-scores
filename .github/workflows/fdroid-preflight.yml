@@ -1,0 +1,57 @@
+name: F-Droid preflight (French release)
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'android/**'
+      - 'core/**'
+      - 'web/**'
+      - 'scripts/**'
+      - 'fastlane/**'
+      - 'packaging/fdroid/**'
+      - '.github/workflows/fdroid-preflight.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  preflight:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node --test core/*.test.mjs
+      - run: node scripts/build.mjs --android && node --check web/bundle.js
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.9'
+      - uses: android-actions/setup-android@v3
+        with:
+          packages: platform-tools
+      - run: sdkmanager "platforms;android-35" "build-tools;35.0.0"
+      - run: gradle -p android :app:lintRelease :app:assembleRelease
+      - name: Confirm unsigned offline French APK
+        shell: bash
+        run: |
+          set -euo pipefail
+          APK=android/app/build/outputs/apk/release/app-release-unsigned.apk
+          test -s "$APK"
+          AAPT="$ANDROID_HOME/build-tools/35.0.0/aapt"
+          "$AAPT" dump badging "$APK" > badging.txt
+          grep -F "package: name='org.lepotager.scrabblescores.fr.app' versionCode='6' versionName='0.1.5'" badging.txt
+          grep -F "application-label:'LettroScore FR'" badging.txt
+          "$AAPT" dump permissions "$APK" > permissions.txt
+          if grep -q 'uses-permission' permissions.txt; then cat permissions.txt; exit 1; fi
+          sha256sum "$APK"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: lettroscore-fr-fdroid-preflight-unsigned
+          path: android/app/build/outputs/apk/release/app-release-unsigned.apk
+          if-no-files-found: error

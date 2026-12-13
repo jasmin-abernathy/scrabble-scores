@@ -1,0 +1,1 @@
+Premier candidat F-Droid : nouveau nom LettroScore FR, fiche de distribution et packaging depuis les sources. Fonctions de comptage et sauvegardes locales inchangées.
