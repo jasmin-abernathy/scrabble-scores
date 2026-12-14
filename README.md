@@ -4,8 +4,8 @@
 
 LettroScore was originally named Scrabble Scores. It is an independent Android scorekeeper created by **Jasmin Lévêque (Le Potager du Web)**: keep your board and tiles, and let the app calculate scores. Scorekeeping works offline, without accounts, ads or telemetry.
 
-- [Download the signed EN APK (0.1.1)](https://app.lepotager.org/downloads/scrabble-scores-en/Scrabble-Scores-EN.apk) · [English project page](https://app.lepotager.org/en/projects/scrabble-scores-en/).
-- Source edition: **0.1.2**, built and tested; signed distribution is pending.
+- [Download the signed EN APK (0.1.2)](https://app.lepotager.org/downloads/scrabble-scores-en/Scrabble-Scores-EN.apk) · [English project page](https://app.lepotager.org/en/projects/scrabble-scores-en/).
+- Source and signed distribution edition: **0.1.2**, built and tested with the historical production signing certificate.
 - [French edition and project overview](https://github.com/jasmin-abernathy/scrabble-scores/tree/main). Android 6.0+, with separate app IDs and independent data.
 
 ## Features
@@ -28,13 +28,13 @@ For forks, identify your own changes and maintainers. This licence does not incl
 
 Developers, translators and players are welcome. See the [bilingual localisation guide](docs/LOCALIZATION.md), [contribution guidelines](CONTRIBUTING.md), [issue tracker](https://github.com/jasmin-abernathy/scrabble-scores/issues) and [security policy](SECURITY.md). Forks should use their own application ID, signing identity and distribution channel.
 
-## English edition 0.1.2 (source update)
+## English edition 0.1.2
 
-When a word is entered, the checker button copies it to the clipboard and opens the Collins checker in the browser. With an empty field, it opens the link without altering the clipboard. Personal offline word lists are unchanged. Signed distribution is a separate release step.
+When a word is entered, the checker button copies it to the clipboard and opens the Collins checker in the browser. With an empty field, it opens the link without altering the clipboard. Personal offline word lists are unchanged. Signed update using the historical production certificate.
 
 ## English edition 0.1.1
 
-The visible product name is now LettroScore EN. Scoring and local storage are unchanged. The signed 0.1.1 release is referenced by the official download catalogue.
+The visible product name is now LettroScore EN. Scoring and local storage are unchanged. This historical release was replaced by signed version 0.1.2.
 
 ## English edition 0.1.0
 
