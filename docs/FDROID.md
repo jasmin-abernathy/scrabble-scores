@@ -20,6 +20,20 @@ gradle -p android :app:lintRelease :app:assembleRelease
 ```
 Le résultat est `android/app/build/outputs/apk/release/app-release-unsigned.apk`. Le workflow de prévalidation vérifie le build non signé, le package, le versionCode et l'absence d'autorisations Android. Il ne constitue pas une validation F-Droid. Les captures de fiche devront provenir de l'application réelle, pas d'une maquette. Le PNG est fourni dans les locales FR et EN ; la description EN précise que cette édition est en français.
 
+## Contrôle du lexique avant chaque publication FR (obligatoire)
+
+Avant chaque nouvelle version de LettroScore FR (APK directe ou F-Droid), effectuer une revue de l'édition en vigueur et des annonces officielles :
+
+- [FISF — questions-réponses ODS](https://fisf.net/lofficiel-du-scrabble/questions-reponses/) et [nouveautés](https://fisf.net/lofficiel-du-scrabble/grandes-nouveautes-de-lofficiel-du-scrabble/) : dates d'entrée en vigueur, ajouts, suppressions, éventuels errata.
+- [FFSc — vérificateur officiel](https://www.ffscrabble.fr/verificateur-de-mots/) et [actualité ODS 9](https://ffsc.fr/actualites.php?id=16165) : vérifier la référence et le fonctionnement du lien.
+- Consigner dans les notes de publication la date du contrôle, l'édition applicable, les liens vérifiés et les changements nécessaires. Si une source est indisponible, ne pas considérer le contrôle comme effectué.
+- Adapter les textes, références et tests lorsque l'édition ou le règlement évolue, sans anticiper la date d'entrée en vigueur. Au 14/12/2026, ODS 9 est en vigueur ; l'ODS 10 est annoncé pour juin 2027 et applicable en compétition à partir du 01/01/2028.
+- Aucun téléchargement, intégration ou synchronisation d'une liste officielle ou dérivée de l'ODS dans les sources, APK, ressources ou serveur de distribution sans licence écrite couvrant explicitement la redistribution publique, y compris le dépôt libre et F-Droid. Un téléchargement public ou un accès gratuit ne constitue pas une licence de redistribution.
+- Si une source lexicale compatible est autorisée ultérieurement, archiver sa licence, sa provenance, son millésime et sa somme SHA-256, comparer les ajouts ET suppressions à la version précédente, contrôler le résultat puis inclure un instantané versionné dans la prochaine release. La compilation F-Droid ne doit pas dépendre du téléchargement en direct d'un lexique.
+- Tant qu'aucun lexique officiel librement redistribuable n'est identifié, conserver le vérificateur externe et l'import local volontaire d'un fichier dont l'utilisateur est autorisé à disposer. Ne pas présenter une liste personnelle ou non officielle comme conforme à l'ODS.
+
+Ce contrôle est une étape manuelle du processus de publication, distincte du build automatisé. Il ne nécessite pas de nouvelle version de l'application lors d'une simple revue documentaire.
+
 ## Soumission
 
 Copier la recette `packaging/fdroid/org.lepotager.scrabblescores.fr.app.yml` dans un fork de `fdroid/fdroiddata`, sous `metadata/org.lepotager.scrabblescores.fr.app.yml`. Elle est liée à un commit exact, pas à une branche mobile. Lire [le guide officiel](https://f-droid.org/docs/Submitting_to_F-Droid_Quick_Start_Guide/) et [la politique d'inclusion](https://f-droid.org/docs/Inclusion_Policy/).
