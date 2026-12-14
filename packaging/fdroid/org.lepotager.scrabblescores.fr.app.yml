@@ -14,9 +14,9 @@ RepoType: git
 Repo: https://github.com/jasmin-abernathy/scrabble-scores.git
 
 Builds:
-  - versionName: 0.1.5
-    versionCode: 6
-    commit: 84fea37a3ee89695c78c5098e0ffaf470383f08d
+  - versionName: 0.1.6
+    versionCode: 7
+    commit: e3fea708474d4498a2dce2963c8e752d4ca810cf
     subdir: android/app
     sudo:
       - apt-get update
@@ -30,5 +30,5 @@ Builds:
 
 AutoUpdateMode: None
 UpdateCheckMode: None
-CurrentVersion: 0.1.5
-CurrentVersionCode: 6
+CurrentVersion: 0.1.6
+CurrentVersionCode: 7

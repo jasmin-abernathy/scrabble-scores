@@ -8,10 +8,10 @@ LettroScore (anciennement Scrabble Scores) est une application Android indépend
 
 | Édition | Dernière APK signée du catalogue | Code source actuel | Règles |
 |---|---|---|---|
-| Français | [FR 0.1.5](https://app.lepotager.org/downloads/scrabble-scores-fr/Scrabble-Scores-FR.apk) · [fiche FR](https://app.lepotager.org/projets/scrabble-scores-fr/) | [main — 0.1.6](https://github.com/jasmin-abernathy/scrabble-scores/tree/main) | 102 jetons · ODS 9 |
-| English | [EN 0.1.1](https://app.lepotager.org/downloads/scrabble-scores-en/Scrabble-Scores-EN.apk) · [English page](https://app.lepotager.org/en/projects/scrabble-scores-en/) | [edition-en — 0.1.2](https://github.com/jasmin-abernathy/scrabble-scores/tree/edition-en) | 100 tiles · CSW24 |
+| Français | [FR 0.1.6](https://app.lepotager.org/downloads/scrabble-scores-fr/Scrabble-Scores-FR.apk) · [fiche FR](https://app.lepotager.org/projets/scrabble-scores-fr/) | [main — 0.1.6](https://github.com/jasmin-abernathy/scrabble-scores/tree/main) | 102 jetons · ODS 9 |
+| English | [EN 0.1.2](https://app.lepotager.org/downloads/scrabble-scores-en/Scrabble-Scores-EN.apk) · [English page](https://app.lepotager.org/en/projects/scrabble-scores-en/) | [edition-en — 0.1.2](https://github.com/jasmin-abernathy/scrabble-scores/tree/edition-en) | 100 tiles · CSW24 |
 
-Android 6.0 et versions ultérieures. Les deux éditions peuvent cohabiter : leurs identifiants Android et leurs données sont distincts. Les versions sources FR 0.1.6 et EN 0.1.2 ont été compilées et testées, mais ne sont pas encore publiées comme APK signées. La candidature F-Droid initiale porte sur FR 0.1.5.
+Android 6.0 et versions ultérieures. Les deux éditions peuvent cohabiter : leurs identifiants Android et leurs données sont distincts. FR 0.1.6 et EN 0.1.2 ont été compilées, testées, signées avec leurs certificats de production historiques et déposées dans le catalogue de distribution directe. La recette F-Droid mise à jour propose FR 0.1.6 ; [demande d'inclusion #5010](https://gitlab.com/fdroid/rfp/-/work_items/5010).
 
 ## Fonctionnalités
 
@@ -19,7 +19,7 @@ Android 6.0 et versions ultérieures. Les deux éditions peuvent cohabiter : leu
 - Saisie manuelle ou calcul des mots avec bonus de cases, jokers et prolongements.
 - Suivi du sac et des chevalets ; correction, annulation et contestation des tours.
 - Décompte des lettres restantes, classement final, historique, statistiques et partage des résultats.
-- Vérification de mots via le navigateur ou un lexique TXT personnel importé par l'utilisateur. Dans les prochaines versions, le mot saisi est copié dans le presse-papiers lors de l'ouverture du vérificateur.
+- Vérification de mots via le navigateur ou un lexique TXT personnel importé par l'utilisateur. Le mot saisi est copié dans le presse-papiers lors de l'ouverture du vérificateur.
 
 LettroScore ne remplace pas le plateau : le placement et l'admissibilité des mots restent à confirmer par les joueurs. Aucun dictionnaire propriétaire n'est inclus. Aucun compte, publicité, télémétrie ni permission Internet dans l'APK ; [confidentialité](PRIVACY.md).
 
@@ -65,9 +65,9 @@ Aucun lexique propriétaire redistribué. Le comptage ne dépend pas du dictionn
 
 ## Historique des versions françaises
 
-### 0.1.6 — correctif préparé
+### 0.1.6 — mise à jour signée
 
-- Copie du mot dans le presse-papiers à l'ouverture du vérificateur ; aucun changement du presse-papiers si le champ est vide. Les tests et la compilation ont réussi. La publication signée reste à effectuer.
+- Copie du mot dans le presse-papiers à l'ouverture du vérificateur ; aucun changement du presse-papiers si le champ est vide. Les tests et la compilation ont réussi. Distribution signée avec le certificat historique.
 
 ### 0.1.5 — nouveau nom LettroScore FR
 
