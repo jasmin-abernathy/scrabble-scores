@@ -1,29 +1,47 @@
-# LettroScore — éditions FR / EN
+# LettroScore — éditions FR & EN
 
-**LettroScore** est un compteur indépendant pour les parties physiques de Scrabble, créé par **Jasmin Lévêque (Le Potager du Web)**. Android, hors ligne pour le comptage, sans compte ni publicité.
+**Le compagnon libre pour compter les points lors de parties de jeux de lettres sur plateau physique.**
 
-## Editions / Éditions
+LettroScore (anciennement Scrabble Scores) est une application Android indépendante créée par **Jasmin Lévêque — Le Potager du Web**. Gratuite, sans compte ni publicité, elle laisse les joueurs utiliser leur plateau et leurs jetons ; le téléphone s'occupe des calculs et de l'historique. Le calcul fonctionne hors connexion.
 
-L'édition française 0.1.5 est une candidate F-Droid sous la nouvelle marque LettroScore. Le lien APK FR ci-dessous reste celui de la version distribuée 0.1.4 tant qu'une nouvelle APK signée n'est pas publiée. L'édition anglaise 0.1.1 est également renommée LettroScore EN ; sa publication signée reste distincte.
+## Télécharger / Download
 
-| Édition | Branche | Règles | Distribution |
+| Édition | Dernière APK signée du catalogue | Code source actuel | Règles |
 |---|---|---|---|
-| Français 0.1.4 | [main](https://github.com/jasmin-abernathy/scrabble-scores/tree/main) | 102 jetons, ODS 9 | [APK FR signée](https://app.lepotager.org/downloads/scrabble-scores-fr/Scrabble-Scores-FR.apk) |
-| English 0.1.0 | [edition-en](https://github.com/jasmin-abernathy/scrabble-scores/tree/edition-en) | 100 tiles, CSW24 | [Signed EN APK](https://app.lepotager.org/downloads/scrabble-scores-en/Scrabble-Scores-EN.apk) |
+| Français | [FR 0.1.5](https://app.lepotager.org/downloads/scrabble-scores-fr/Scrabble-Scores-FR.apk) · [fiche FR](https://app.lepotager.org/projets/scrabble-scores-fr/) | [main — 0.1.6](https://github.com/jasmin-abernathy/scrabble-scores/tree/main) | 102 jetons · ODS 9 |
+| English | [EN 0.1.1](https://app.lepotager.org/downloads/scrabble-scores-en/Scrabble-Scores-EN.apk) · [English page](https://app.lepotager.org/en/projects/scrabble-scores-en/) | [edition-en — 0.1.2](https://github.com/jasmin-abernathy/scrabble-scores/tree/edition-en) | 100 tiles · CSW24 |
 
-Les branches sont autonomes (moteur JavaScript, interface web, conteneur Android WebView) ; pas de compilation commune entre langues. Les deux installations ont des données et identifiants Android distincts. La branche `dev/0.1.4` est une ancienne branche de développement FR.
+Android 6.0 et versions ultérieures. Les deux éditions peuvent cohabiter : leurs identifiants Android et leurs données sont distincts. Les versions sources FR 0.1.6 et EN 0.1.2 ont été compilées et testées, mais ne sont pas encore publiées comme APK signées. La candidature F-Droid initiale porte sur FR 0.1.5.
 
-**Créer une version dans votre langue / Build a version in your language:** [Guide de localisation FR/EN](docs/LOCALIZATION.md). Forks et contributions bienvenus. Le code et la documentation sont sous [licence MIT](LICENSE) : usage, adaptation et redistribution libres, y compris commerciaux, avec conservation de la notice de copyright et de la licence. Crédit : Jasmin Lévêque (Le Potager du Web). Les marques et lexiques tiers ne sont pas couverts. Aucune affiliation officielle avec Scrabble.
+## Fonctionnalités
 
-## Prochaines versions — FR 0.1.6 et EN 0.1.2
+- 2 à 4 joueurs, profils réutilisables, chronomètre facultatif.
+- Saisie manuelle ou calcul des mots avec bonus de cases, jokers et prolongements.
+- Suivi du sac et des chevalets ; correction, annulation et contestation des tours.
+- Décompte des lettres restantes, classement final, historique, statistiques et partage des résultats.
+- Vérification de mots via le navigateur ou un lexique TXT personnel importé par l'utilisateur. Dans les prochaines versions, le mot saisi est copié dans le presse-papiers lors de l'ouverture du vérificateur.
 
-Le bouton de vérification copie désormais le mot saisi dans le presse-papiers puis ouvre le vérificateur officiel dans le navigateur. Sans mot saisi, il ouvre simplement le lien et conserve le presse-papiers. L'import de lexique personnel reste disponible. Ces versions sont préparées dans le code ; leur publication signée est distincte. Le dossier F-Droid initial reste associé à la version FR 0.1.5.
+LettroScore ne remplace pas le plateau : le placement et l'admissibilité des mots restent à confirmer par les joueurs. Aucun dictionnaire propriétaire n'est inclus. Aucun compte, publicité, télémétrie ni permission Internet dans l'APK ; [confidentialité](PRIVACY.md).
+
+## Licence libre et crédit d'auteur
+
+Le code source et la documentation originale sont disponibles sous la [licence MIT](LICENSE). Cela autorise l'utilisation, la copie, la modification, la redistribution et l'usage commercial, à condition de conserver la notice de copyright et le texte de licence dans toutes les copies ou portions substantielles. Les APK incluent également le fichier de licence.
+
+Crédit conseillé pour vos adaptations et redistributions :
+
+> LettroScore — projet original de Jasmin Lévêque (Le Potager du Web), sous licence MIT. [Code source original](https://github.com/jasmin-abernathy/scrabble-scores).
+
+Les adaptations peuvent porter un autre nom et avoir leurs propres mainteneurs. Indiquez clairement vos modifications. La licence ne couvre pas les marques ou dictionnaires appartenant à des tiers ; LettroScore n'est ni une application officielle de Scrabble, de Larousse, de la FFSc ou de Collins, ni affiliée à ces organismes ou marques.
+
+## Contribuer / Contribute
+
+Les développeurs, traducteurs et joueurs sont les bienvenus ! Pour créer une nouvelle édition linguistique, adapter les valeurs et la distribution des jetons, l'interface et les règles de référence, utilisez le [guide bilingue de localisation](docs/LOCALIZATION.md). Voir aussi [les consignes de contribution](CONTRIBUTING.md) et [les tickets GitHub](https://github.com/jasmin-abernathy/scrabble-scores/issues).
 
 ## F-Droid — candidature française
 
-Voir [le dossier de préparation](docs/FDROID.md). La distribution directe et la future distribution F-Droid ont des signatures distinctes sauf mise en place d'un build reproductible avec signature amont. Ne pas désinstaller une APK existante sans tenir compte des données locales.
+Voir [le dossier de préparation](docs/FDROID.md). La candidature ne constitue pas une annonce de disponibilité. La distribution directe et F-Droid peuvent utiliser des signatures distinctes ; ne désinstallez pas l'APK existante sans tenir compte de la perte éventuelle des données locales.
 
-Le lien de soutien facultatif [Revolut](https://revolut.me/jasumino) est celui de Jasmin Lévêque, auteur du projet. Il ouvre le navigateur uniquement à la demande de l'utilisateur.
+Le [soutien volontaire au développeur](https://revolut.me/jasumino) est facultatif.
 
 ## Architecture et démarrage rapide
 
@@ -47,6 +65,14 @@ Aucun lexique propriétaire redistribué. Le comptage ne dépend pas du dictionn
 
 ## Historique des versions françaises
 
+### 0.1.6 — correctif préparé
+
+- Copie du mot dans le presse-papiers à l'ouverture du vérificateur ; aucun changement du presse-papiers si le champ est vide. Les tests et la compilation ont réussi. La publication signée reste à effectuer.
+
+### 0.1.5 — nouveau nom LettroScore FR
+
+- Refonte de l'identité visible ; conservation de l'identifiant Android et du certificat de distribution. Version signée référencée par le catalogue.
+
 ### Version 0.1.0 — Compteur de lettres
 Première implémentation hors ligne, en français, avec interface originale (HTML/CSS/JS) et conteneur Android WebView natif. Les parties sont sauvegardées sur l'appareil. Aucun compte et aucune permission Internet.
 
@@ -62,7 +88,7 @@ Le workflow GitHub Actions construit l'APK de test et la met à disposition en a
 - Fin de partie : répartition des lettres restantes, transfert de points si chevalet vidé et sac vide, déductions seules si blocage. Si inventaire incomplet, saisie directe et confirmation.
 - Partage des résultats en texte via Android.
 
-### À vérifier / compléter
+### À vérifier / compléter (notes historiques de la version 0.1.0)
 Validation sur Android réel (WebView, clavier, sauvegarde, zone système), exports PDF/PNG/CSV, couleurs personnalisables, chronomètre personnalisé, tests de bout en bout (état historique à cette version). Le lexique ODS n'est pas inclus. Le calculateur ne vérifie pas le placement exact sur le plateau ni l'admissibilité des mots : ces éléments sont contrôlés par les joueurs.
 
 
