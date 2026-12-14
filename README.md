@@ -8,6 +8,10 @@ This is the self-contained English edition on the `edition-en` branch. The Frenc
 
 Independent offline Android scorekeeper for physical English-language Scrabble games, 2–4 players. Separate app from LettroScore FR (package org.lepotager.scrabblescores.en.app).
 
+## English edition 0.1.2 (source update)
+
+When a word is entered, the checker button copies it to the clipboard and opens the Collins checker in the browser. With an empty field, it opens the link without altering the clipboard. Personal offline word lists are unchanged. Signed distribution is a separate release step.
+
 ## English edition 0.1.1
 
 The visible product name is now LettroScore EN. Scoring and local storage are unchanged. The previously distributed signed APK link remains valid for 0.1.0 until a newly signed 0.1.1 APK is published.

@@ -12,8 +12,8 @@ Le dépôt n'est pas encore un moteur multilingue paramétrable en un fichier : 
 
 | Branche | Édition | Jetons | Lexique de référence |
 |---|---|---:|---|
-| `main` | FR 0.1.5 | 102 | ODS 9, Larousse / FFSc |
-| `edition-en` | EN 0.1.1 | 100 | Collins Scrabble Words, CSW24 |
+| `main` | FR 0.1.6 | 102 | ODS 9, Larousse / FFSc |
+| `edition-en` | EN 0.1.2 | 100 | Collins Scrabble Words, CSW24 |
 
 Faites un fork du dépôt (décochez « Copy the main branch only » pour récupérer aussi l'anglais), puis clonez **votre fork** (remplacez VOTRE-COMPTE). Par exemple pour une édition espagnole :
 
