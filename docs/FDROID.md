@@ -1,17 +1,17 @@
 # LettroScore FR — candidature F-Droid
 
-Statut : préparation de la première soumission, jamais une annonce de disponibilité.
+Statut : [demande d'inclusion #5010](https://gitlab.com/fdroid/rfp/-/work_items/5010) déposée ; la recette mise à jour propose FR 0.1.6, en attente d'examen F-Droid.
 
 - Édition : française uniquement. LettroScore est le nouveau nom commun destiné aux déclinaisons linguistiques. L'édition anglaise est rebaptisée séparément et ne fait pas partie de cette candidature.
 - Application ID historique : `org.lepotager.scrabblescores.fr.app`. Conservé pour la continuité des mises à jour sur le canal direct. Le nom visible, le libellé Android et la fiche changent en LettroScore FR.
-- Candidat 0.1.5 / versionCode 6, issu de la version 0.1.4 validée en usage réel par le développeur et une seconde personne. Le code public date du 12 décembre 2026 ; l'exception au critère de trois mois est à demander aux mainteneurs, sans présumer leur accord.
+- Candidat 0.1.6 / versionCode 7, issu de la version 0.1.4 validée en usage réel par le développeur et une seconde personne. Le code public date du 12 décembre 2026 ; l'exception au critère de trois mois est à demander aux mainteneurs, sans présumer leur accord.
 - Licence MIT, code source public. Aucune dépendance Android de bibliothèque, aucun SDK publicitaire ou Google Play Services, aucune permission Internet. Conteneur WebView local, fonctions Android de partage et sélection de fichier.
 - L'icône Fastlane est un rendu PNG 512 × 512 de l'icône vectorielle Android existante ; ce n'est pas un logo officiel de jeu. Aucun lexique commercial fourni. Le terme Scrabble est employé uniquement pour désigner la compatibilité et les références de règles, sans revendiquer d'affiliation ni de licence de marque.
 - Politique de confidentialité : [PRIVACY.md](../PRIVACY.md). Lien de soutien volontaire vérifié par l'auteur dans le README.
 
-## Correctif préparé après la première candidature
+## Mise à jour de la candidature : FR 0.1.6
 
-FR 0.1.6 (versionCode 7) corrige la double saisie : le bouton explicite copie le mot puis ouvre le site officiel, sans permission Internet ni interrogation automatique du lexique. Le contrôle ODS a été effectué le 14/12/2026 : ODS 9 reste la référence ; ODS 10 annoncé pour juin 2027, applicable au 01/01/2028. Aucun lexique tiers intégré. La recette et le commit de la première candidature 0.1.5 restent inchangés jusqu'à décision de mise à jour et validation de la nouvelle version.
+FR 0.1.6 (versionCode 7) corrige la double saisie : le bouton explicite copie le mot puis ouvre le site officiel, sans permission Internet ni interrogation automatique du lexique. Le contrôle ODS a été effectué le 14/12/2026 : ODS 9 reste la référence ; ODS 10 annoncé pour juin 2027, applicable au 01/01/2028. Aucun lexique tiers intégré. La recette est désormais épinglée au commit exact `e3fea708474d4498a2dce2963c8e752d4ca810cf`. [Compilation Android](https://github.com/jasmin-abernathy/scrabble-scores/actions/runs/49249972545) et [tests d'interface](https://github.com/jasmin-abernathy/scrabble-scores/actions/runs/49249972607) réussis ; 39 tests unitaires FR. APK de distribution directe signée et vérifiée avec le certificat historique. F-Droid reconstruira et signera son propre APK ; aucune affirmation de build reproductible ou de validation par F-Droid.
 
 ## Build de référence
 
