@@ -45,7 +45,7 @@ jobs:
           test -s "$APK"
           AAPT="$ANDROID_HOME/build-tools/35.0.0/aapt"
           "$AAPT" dump badging "$APK" > badging.txt
-          grep -F "package: name='org.lepotager.scrabblescores.fr.app' versionCode='6' versionName='0.1.5'" badging.txt
+          grep -F "package: name='org.lepotager.scrabblescores.fr.app' versionCode='7' versionName='0.1.6'" badging.txt
           grep -F "application-label:'LettroScore FR'" badging.txt
           "$AAPT" dump permissions "$APK" > permissions.txt
           if grep -q 'uses-permission' permissions.txt; then cat permissions.txt; exit 1; fi

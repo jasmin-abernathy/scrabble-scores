@@ -8,6 +8,27 @@ const {pathToFileURL}=require('node:url');
   const p=await b.newPage({viewport:{width:390,height:844},isMobile:true,hasTouch:true});
   const errors=[];p.on('pageerror',e=>errors.push(e.message));
   await p.goto(pathToFileURL(process.cwd()+'/web/index.html').href);
+  await p.getByRole('button',{name:'Vérifier un mot',exact:true}).click();
+  await p.evaluate(()=>{window.dictionaryTrace=[];window.NativeShare={dictionary:word=>window.dictionaryTrace.push(word)};});
+  await p.locator('#dict-word').fill('wu');
+  assert.match(await p.locator('#dict-open').innerText(),/Copier/);
+  await p.locator('#dict-open').click();
+  await p.locator('#dict-word').fill('');
+  await p.locator('#dict-open').click();
+  assert.deepEqual(await p.evaluate(()=>window.dictionaryTrace),['WU','']);
+  await p.evaluate(()=>{
+   delete window.NativeShare;window.dictionaryTrace=[];
+   document.execCommand=cmd=>{assertCopyCommand(cmd);return true;};
+   function assertCopyCommand(cmd){if(cmd!=='copy')throw new Error('Unexpected command');const f=document.activeElement;window.dictionaryTrace.push(f.value.slice(f.selectionStart,f.selectionEnd));}
+   window.open=(url,target,features)=>{window.dictionaryTrace.push([url,target,features]);};
+  });
+  await p.locator('#dict-word').fill('wu');
+  await p.locator('#dict-open').click();
+  await p.locator('#dict-word').fill('');
+  await p.locator('#dict-open').click();
+  assert.deepEqual(await p.evaluate(()=>window.dictionaryTrace),['WU',['https://www.ffscrabble.fr/verificateur-de-mots/','_blank','noopener'],['https://www.ffscrabble.fr/verificateur-de-mots/','_blank','noopener']]);
+  await p.locator('#dict-close').click();
+
   await p.getByRole('button',{name:'Paramètres',exact:true}).click();
   await p.locator('#self-name').fill('Jasmin');
   await p.locator('#self-save').click();

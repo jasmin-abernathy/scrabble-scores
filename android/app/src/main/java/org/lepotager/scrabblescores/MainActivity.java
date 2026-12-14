@@ -2,6 +2,9 @@ package org.lepotager.scrabblescores;
 
 import android.app.Activity;
 import android.content.Intent;
+import android.content.ClipData;
+import android.content.ClipboardManager;
+import android.content.Context;
 import android.os.Bundle;
 import android.webkit.WebView;
 import android.webkit.WebChromeClient;
@@ -51,8 +54,19 @@ public class MainActivity extends Activity {
   if(request==501&&fileCallback!=null){fileCallback.onReceiveValue(result==RESULT_OK&&data!=null&&data.getData()!=null?new Uri[]{data.getData()}:null);fileCallback=null;}
  }
  public final class NativeShare {
-  @JavascriptInterface public void dictionary(){
-   runOnUiThread(()->{try{startActivity(new Intent(Intent.ACTION_VIEW,Uri.parse("https://www.ffscrabble.fr/verificateur-de-mots/")));}catch(android.content.ActivityNotFoundException e){android.widget.Toast.makeText(MainActivity.this,"Aucun navigateur disponible",android.widget.Toast.LENGTH_LONG).show();}});
+  @JavascriptInterface public void dictionary(String word){
+   runOnUiThread(()->{
+    if(word!=null&&word.matches("[A-Z]{1,15}")){
+     try{
+      ClipboardManager clipboard=(ClipboardManager)getSystemService(Context.CLIPBOARD_SERVICE);
+      if(clipboard==null)throw new IllegalStateException("Clipboard unavailable");
+      clipboard.setPrimaryClip(ClipData.newPlainText("Mot à vérifier",word));
+      if(android.os.Build.VERSION.SDK_INT<33)android.widget.Toast.makeText(MainActivity.this,"Mot copié : collez-le dans le vérificateur.",android.widget.Toast.LENGTH_SHORT).show();
+     }catch(RuntimeException e){android.widget.Toast.makeText(MainActivity.this,"Copie impossible : saisissez le mot sur le site.",android.widget.Toast.LENGTH_LONG).show();}
+    }
+    try{startActivity(new Intent(Intent.ACTION_VIEW,Uri.parse("https://www.ffscrabble.fr/verificateur-de-mots/")));}
+    catch(android.content.ActivityNotFoundException e){android.widget.Toast.makeText(MainActivity.this,"Aucun navigateur disponible",android.widget.Toast.LENGTH_LONG).show();}
+   });
   }
   @JavascriptInterface public void donation(){
    runOnUiThread(()->{try{startActivity(new Intent(Intent.ACTION_VIEW,Uri.parse("https://revolut.me/jasumino")));}catch(android.content.ActivityNotFoundException e){android.widget.Toast.makeText(MainActivity.this,"Aucun navigateur disponible",android.widget.Toast.LENGTH_LONG).show();}});

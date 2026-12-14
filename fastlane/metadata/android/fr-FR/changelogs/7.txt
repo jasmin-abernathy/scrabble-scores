@@ -1,0 +1,1 @@
+Le mot saisi est automatiquement copié dans le presse-papiers lorsque vous ouvrez le vérificateur FFSc. Sans mot, le lien s'ouvre sans modifier le presse-papiers. Vérification hors ligne avec le lexique personnel inchangée.

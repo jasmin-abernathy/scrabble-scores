@@ -1,0 +1,1 @@
+Copies the entered word to the clipboard when opening the FFSc word checker. With no word entered, the link opens without changing the clipboard. Personal offline word checks are unchanged.

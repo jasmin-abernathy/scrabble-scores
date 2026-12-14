@@ -15,6 +15,10 @@ Les branches sont autonomes (moteur JavaScript, interface web, conteneur Android
 
 **Créer une version dans votre langue / Build a version in your language:** [Guide de localisation FR/EN](docs/LOCALIZATION.md). Forks et contributions bienvenus. Le code et la documentation sont sous [licence MIT](LICENSE) : usage, adaptation et redistribution libres, y compris commerciaux, avec conservation de la notice de copyright et de la licence. Crédit : Jasmin Lévêque (Le Potager du Web). Les marques et lexiques tiers ne sont pas couverts. Aucune affiliation officielle avec Scrabble.
 
+## Prochaines versions — FR 0.1.6 et EN 0.1.2
+
+Le bouton de vérification copie désormais le mot saisi dans le presse-papiers puis ouvre le vérificateur officiel dans le navigateur. Sans mot saisi, il ouvre simplement le lien et conserve le presse-papiers. L'import de lexique personnel reste disponible. Ces versions sont préparées dans le code ; leur publication signée est distincte. Le dossier F-Droid initial reste associé à la version FR 0.1.5.
+
 ## F-Droid — candidature française
 
 Voir [le dossier de préparation](docs/FDROID.md). La distribution directe et la future distribution F-Droid ont des signatures distinctes sauf mise en place d'un build reproductible avec signature amont. Ne pas désinstaller une APK existante sans tenir compte des données locales.

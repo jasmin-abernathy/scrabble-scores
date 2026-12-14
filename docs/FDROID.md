@@ -9,6 +9,10 @@ Statut : préparation de la première soumission, jamais une annonce de disponib
 - L'icône Fastlane est un rendu PNG 512 × 512 de l'icône vectorielle Android existante ; ce n'est pas un logo officiel de jeu. Aucun lexique commercial fourni. Le terme Scrabble est employé uniquement pour désigner la compatibilité et les références de règles, sans revendiquer d'affiliation ni de licence de marque.
 - Politique de confidentialité : [PRIVACY.md](../PRIVACY.md). Lien de soutien volontaire vérifié par l'auteur dans le README.
 
+## Correctif préparé après la première candidature
+
+FR 0.1.6 (versionCode 7) corrige la double saisie : le bouton explicite copie le mot puis ouvre le site officiel, sans permission Internet ni interrogation automatique du lexique. Le contrôle ODS a été effectué le 14/12/2026 : ODS 9 reste la référence ; ODS 10 annoncé pour juin 2027, applicable au 01/01/2028. Aucun lexique tiers intégré. La recette et le commit de la première candidature 0.1.5 restent inchangés jusqu'à décision de mise à jour et validation de la nouvelle version.
+
 ## Build de référence
 
 JDK 17, Gradle 8.9, SDK Android 35, Node.js (script standard sans npm ni dépendance externe).
