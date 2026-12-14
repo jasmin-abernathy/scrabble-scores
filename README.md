@@ -1,12 +1,32 @@
 # LettroScore EN
 
-Original project by **Jasmin Lévêque (Le Potager du Web)** — [MIT License](LICENSE). Free to use, adapt and redistribute, including commercially, while retaining the copyright and license notice. Independent app; third-party trademarks and dictionaries are not licensed here.
+**A free, open-source companion for physical word-tile board games.**
 
-This is the self-contained English edition on the `edition-en` branch. The French edition lives on [`main`](https://github.com/jasmin-abernathy/scrabble-scores/tree/main). [Create an edition in your own language (English/French guide)](docs/LOCALIZATION.md). Both Android apps can be installed side by side.
+LettroScore was originally named Scrabble Scores. It is an independent Android scorekeeper created by **Jasmin Lévêque (Le Potager du Web)**: keep your board and tiles, and let the app calculate scores. Scorekeeping works offline, without accounts, ads or telemetry.
 
-[Download the signed EN APK](https://app.lepotager.org/downloads/scrabble-scores-en/Scrabble-Scores-EN.apk) · [English project page](https://app.lepotager.org/en/projects/scrabble-scores-en/) · [Security](SECURITY.md).
+- [Download the signed EN APK (0.1.1)](https://app.lepotager.org/downloads/scrabble-scores-en/Scrabble-Scores-EN.apk) · [English project page](https://app.lepotager.org/en/projects/scrabble-scores-en/).
+- Source edition: **0.1.2**, built and tested; signed distribution is pending.
+- [French edition and project overview](https://github.com/jasmin-abernathy/scrabble-scores/tree/main). Android 6.0+, with separate app IDs and independent data.
 
-Independent offline Android scorekeeper for physical English-language Scrabble games, 2–4 players. Separate app from LettroScore FR (package org.lepotager.scrabblescores.en.app).
+## Features
+
+2–4 players, reusable profiles, optional timer, manual or assisted scoring, premiums, blanks, word extensions and crosses, bag and rack tracking, undo, challenges, endgame adjustments, local game history, statistics and Android result sharing. No virtual board or automatic adjudication of board placement.
+
+International rules reference: Collins Scrabble Words (CSW24); North American competitive lists differ. No proprietary dictionary is bundled. Use the external Collins word checker or import an authorised personal TXT list. [Privacy](PRIVACY.md).
+
+## Licence and attribution
+
+Original source code and documentation are released under the [MIT License](LICENSE). You may use, copy, modify and redistribute them, including commercially, provided you retain the copyright and licence notices in copies or substantial portions. The APK also includes the licence file.
+
+Suggested credit:
+
+> LettroScore — original project by Jasmin Lévêque (Le Potager du Web), MIT-licensed. [Original source](https://github.com/jasmin-abernathy/scrabble-scores).
+
+For forks, identify your own changes and maintainers. This licence does not include third-party trademarks or dictionaries. LettroScore is independent and not affiliated with Scrabble, Larousse, FFSc or Collins.
+
+## Contribute
+
+Developers, translators and players are welcome. See the [bilingual localisation guide](docs/LOCALIZATION.md), [contribution guidelines](CONTRIBUTING.md), [issue tracker](https://github.com/jasmin-abernathy/scrabble-scores/issues) and [security policy](SECURITY.md). Forks should use their own application ID, signing identity and distribution channel.
 
 ## English edition 0.1.2 (source update)
 
@@ -14,7 +34,7 @@ When a word is entered, the checker button copies it to the clipboard and opens 
 
 ## English edition 0.1.1
 
-The visible product name is now LettroScore EN. Scoring and local storage are unchanged. The previously distributed signed APK link remains valid for 0.1.0 until a newly signed 0.1.1 APK is published.
+The visible product name is now LettroScore EN. Scoring and local storage are unchanged. The signed 0.1.1 release is referenced by the official download catalogue.
 
 ## English edition 0.1.0
 
