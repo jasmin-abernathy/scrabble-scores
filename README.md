@@ -19,7 +19,7 @@ Android 6.0 et versions ultérieures. Les deux éditions peuvent cohabiter : leu
 - Saisie manuelle ou calcul des mots avec bonus de cases, jokers et prolongements.
 - Suivi du sac et des chevalets ; correction, annulation et contestation des tours.
 - Décompte des lettres restantes, classement final, historique, statistiques et partage des résultats.
-- Vérification de mots via le navigateur ou un lexique TXT personnel importé par l'utilisateur. Le mot saisi est copié dans le presse-papiers lors de l'ouverture du vérificateur.
+- Vérification de mots via le navigateur ou des lexiques TXT personnels importés par l'utilisateur, conservés hors ligne avec sélection du dictionnaire actif et remplacement explicite. Le mot saisi est copié dans le presse-papiers lors de l'ouverture du vérificateur.
 
 LettroScore ne remplace pas le plateau : le placement et l'admissibilité des mots restent à confirmer par les joueurs. Aucun dictionnaire propriétaire n'est inclus. Aucun compte, publicité, télémétrie ni permission Internet dans l'APK ; [confidentialité](PRIVACY.md).
 

@@ -78,7 +78,7 @@ function preview(){try{syncCrosses();if(!isOpeningMove(game)&&connectionChoice!=
 function updatePreview(){const p=preview();$('preview').textContent=p.text;document.querySelector('[data-act="submit-word"]').disabled=!p.valid;}
 function wordForm(){let p=preview();return (isOpeningMove(game)?'<p class="pill">Premier mot : case centrale ×2 automatique</p>':'')+(isOpeningMove(game)?'':btn('Prolonger un mot déjà posé','extend','full'))+'<label for="word">Mot principal</label><input id="word" value="'+esc(word)+'" maxlength="15" placeholder="Ex. JARDIN" autocomplete="off" autocapitalize="characters"><div id="main-connection-area">'+mainConnectionHtml()+'</div><div class="tilegrid">'+primary.map(tileHtml).join('')+'</div><p class="muted">Touchez une lettre pour modifier son bonus, son statut ou indiquer un joker.</p>'+secondary.map(crossHtml).join('')+(isOpeningMove(game)?'':btn('+ Ajouter un mot formé en plus','cross-add','full'))+'<div class="row spread" style="margin:14px 0"><strong>Total</strong><span class="total" id="preview">'+esc(p.text)+'</span></div><button class="primary full" data-act="submit-word" '+(p.valid?'':'disabled')+'>Valider le tour</button>';}
 function turnsHtml(g,editable=false){return g.turns.length?'<ul class="history">'+g.turns.map((t,i)=>'<li><span><strong>'+esc(g.players[t.player])+'</strong><br><small>'+esc(t.label||'Tour '+(i+1))+'</small></span><span><b>'+t.points+' pts</b> '+(t.penalties?.length?'<small> · '+t.penalties.map(p=>esc(g.players[p.player])+' −'+p.points).join(', ')+'</small>':'')+' '+(editable?btn('Corriger','edit:'+i):'')+'</span></li>').reverse().join('')+'</ul>':'<p class="muted">Aucun tour enregistré.</p>';}
-function play(){syncCrosses();screen='play';const s=summarize(game);mount(title('Partie en cours','À '+esc(game.players[s.active])+' de jouer')+(game.timer?'<div class="row spread"><span>Chronomètre</span><strong id="clock">—</strong>'+btn('Relancer','timer')+'</div>':'')+cards(s)+'<div class="bag-info"><strong>Sac : '+(s.countsKnown?s.bag+' jeton(s)':'nombre inconnu (anciens tours)')+'</strong></div>'+'<div class="row spread" style="margin-top:12px"><small>Tour '+(game.turns.length+1)+' · v0.1.6</small>'+btn('Terminer la partie','finish','danger')+'</div><div class="turn-quick-actions">'+btn('Passer','pass','turn-pass')+btn('Échanger','exchange','turn-exchange')+'</div><div class="panel"><div class="tabs">'+btn('Score manuel','mode:manual',mode==='manual'?'selected':'')+btn('Calcul par mots','mode:word',mode==='word'?'selected':'')+'</div>'+(mode==='manual'?manualForm():wordForm())+'</div><div class="turn-detail-actions">'+btn('Annuler le dernier tour','undo','turn-undo')+btn('Contester le dernier coup','contest','turn-contest')+btn('Vérifier un mot','dictionary','turn-dictionary')+'</div><div class="panel"><h2>Historique des tours</h2>'+turnsHtml(game,true)+'</div>');tick();}
+function play(){syncCrosses();screen='play';const s=summarize(game);mount(title('Partie en cours','À '+esc(game.players[s.active])+' de jouer')+(game.timer?'<div class="row spread"><span>Chronomètre</span><strong id="clock">—</strong>'+btn('Relancer','timer')+'</div>':'')+cards(s)+'<div class="bag-info"><strong>Sac : '+(s.countsKnown?s.bag+' jeton(s)':'nombre inconnu (anciens tours)')+'</strong></div>'+'<div class="row spread" style="margin-top:12px"><small>Tour '+(game.turns.length+1)+' · v0.1.7</small>'+btn('Terminer la partie','finish','danger')+'</div><div class="turn-quick-actions">'+btn('Passer','pass','turn-pass')+btn('Échanger','exchange','turn-exchange')+'</div><div class="panel"><div class="tabs">'+btn('Score manuel','mode:manual',mode==='manual'?'selected':'')+btn('Calcul par mots','mode:word',mode==='word'?'selected':'')+'</div>'+(mode==='manual'?manualForm():wordForm())+'</div><div class="turn-detail-actions">'+btn('Annuler le dernier tour','undo','turn-undo')+btn('Contester le dernier coup','contest','turn-contest')+btn('Vérifier un mot','dictionary','turn-dictionary')+'</div><div class="panel"><h2>Historique des tours</h2>'+turnsHtml(game,true)+'</div>');tick();}
 function record(t){game=addTurn(game,t);save();resetDraft();play();beginTimer();offerEnd();}
 function offerEnd(){const s=summarize(game);if(s.finisher===null&&!s.blocked)return;const d=dialog('<h2>'+(s.finisher!==null?'Chevalet vidé, sac vide':'Partie bloquée')+'</h2><p>Vous pouvez encore contester le dernier coup. Confirmez ensuite les chevalets pour calculer les scores définitifs.</p><div class="actions"><button id="end-later">Plus tard</button><button class="primary" id="end-now">Terminer</button></div>');$('end-later').onclick=()=>d.close();$('end-now').onclick=()=>{d.close();startFinish();};}
 function startFinish(){const s=summarize(game);racks=game.players.map(()=>[]);rackDrafts=game.players.map(()=>'');finisher=s.finisher;confirmed=false;finishScreen();}
@@ -162,15 +162,102 @@ function openDictionary(value=''){
  if(word)copyDictionaryWord(word);
  window.open(DICTIONARY_URL,'_blank','noopener');
 }
-let personalLexicon=null;
-function lexiconDB(){return new Promise((resolve,reject)=>{const r=indexedDB.open('scrabble-personal-lexicon',1);r.onupgradeneeded=()=>r.result.createObjectStore('lists');r.onsuccess=()=>resolve(r.result);r.onerror=()=>reject(r.error);});}
-async function loadLexicon(){try{const db=await lexiconDB();const r=db.transaction('lists').objectStore('lists').get('current');r.onsuccess=()=>{if(typeof r.result==='string')personalLexicon=new Set(r.result.split('\n'));db.close();};}catch{}}
-loadLexicon();
-async function storeLexicon(value){const db=await lexiconDB();await new Promise((resolve,reject)=>{const tx=db.transaction('lists','readwrite');tx.objectStore('lists').put(value,'current');tx.oncomplete=resolve;tx.onerror=()=>reject(tx.error);});db.close();}
-function dictionary(){const d=dialog('<h2>Vérifier un mot</h2><p>Référence : L’Officiel du Scrabble (ODS 9), Larousse.</p><label for="dict-word">Mot à vérifier</label><input id="dict-word" maxlength="15" autocapitalize="characters"><p id="dict-result" aria-live="polite"></p><button id="dict-open" class="primary full">Ouvrir le vérificateur officiel FFSc</button><p class="muted">Connexion nécessaire. Le mot saisi est copié à l’ouverture : collez-le dans le site officiel.</p><h3>Lexique personnel hors ligne (facultatif)</h3><p class="muted">Importez un fichier texte autorisé, un mot par ligne. Sa conformité à l’ODS n’est pas garantie par l’application.</p><input type="file" id="dict-file" accept=".txt,text/plain"><p id="dict-status">'+(personalLexicon?personalLexicon.size+' mots chargés':'Aucun lexique personnel')+'</p><div class="actions"><button id="dict-remove">Effacer le lexique</button><button id="dict-close">Fermer</button></div>');
- function check(){const w=normalizeWord($('dict-word').value);$('dict-open').textContent=w?'Copier le mot et ouvrir le vérificateur FFSc':'Ouvrir le vérificateur officiel FFSc';$('dict-result').textContent=!w?'':personalLexicon?(personalLexicon.has(w)?'Présent':'Absent')+' dans votre lexique personnel.':'Aucun lexique local : consultez le vérificateur officiel.';}
- $('dict-word').oninput=check;$('dict-open').onclick=()=>openDictionary($('dict-word').value);$('dict-close').onclick=()=>d.close();$('dict-file').onchange=async()=>{try{const f=$('dict-file').files[0];if(!f)return;if(f.size>8*1024*1024)throw new Error('Fichier trop volumineux (8 Mo maximum).');const lines=(await f.text()).split(/\r?\n/).map(x=>x.trim()).filter(x=>/^[A-Za-zÀ-ÖØ-öø-ÿŒœ]{2,15}$/.test(x)).map(normalizeWord);const unique=new Set(lines);if(!unique.size)throw new Error('Le fichier ne contient aucun mot reconnu.');await storeLexicon([...unique].join('\n'));personalLexicon=unique;if(d.open){$('dict-status').textContent=unique.size+' mots chargés';check();}}catch(e){notifyUser('Import impossible : '+e.message);}};
- $('dict-remove').onclick=async()=>{try{await storeLexicon(null);personalLexicon=null;if(d.open){$('dict-status').textContent='Aucun lexique personnel';check();}}catch(e){notifyUser(e.message);}};
+const lexText={"legacy":"Lexique personnel importé","active":"Dictionnaire actif","none":"Aucun dictionnaire actif","empty":"Aucun lexique personnel","new":"Ajouter un dictionnaire (conserver les anciens)","replace":"Remplacer : ","name":"Nom du dictionnaire","target":"Que faire du nouveau fichier ?","add":"Enregistrer le nouveau dictionnaire","saveReplace":"Confirmer le remplacement","delete":"Supprimer le dictionnaire actif","deleteConfirm":"Confirmer la suppression de : ","cancel":"Annuler","close":"Fermer","loading":"Chargement des dictionnaires…","error":"Impossible de gérer les dictionnaires : ","badfile":"Le fichier ne contient aucun mot reconnu.","large":"Fichier trop volumineux (8 Mo maximum).","nameRequired":"Indiquez un nom de dictionnaire.","words":" mots chargés","stored":" dictionnaire(s) enregistré(s) sur cet appareil","present":"Présent","absent":"Absent","in":" dans le dictionnaire « ","end":" ».","unavailable":"Aucun lexique local actif : consultez le vérificateur officiel.","copy":"Copier le mot et ouvrir le vérificateur FFSc","open":"Ouvrir le vérificateur officiel FFSc","pending":" mots reconnus, prêts à être importés.","done":"Dictionnaire enregistré.","removed":"Dictionnaire supprimé.","invalid":"Données de dictionnaire non reconnues.","missing":"Le dictionnaire à remplacer n’existe plus."};
+let personalLexicon=null,lexiconCatalog={active:null,lists:[]},lexiconError=null;
+const lexiconKey='catalog-v2';
+function lexiconDB(){return new Promise((resolve,reject)=>{const r=indexedDB.open("scrabble-personal-lexicon",1);r.onupgradeneeded=()=>r.result.createObjectStore('lists');r.onsuccess=()=>resolve(r.result);r.onerror=()=>reject(r.error);r.onblocked=()=>reject(new Error(lexText.invalid));});}
+function applyLexiconCatalog(c){lexiconCatalog=c;const active=c.lists.find(x=>x.id===c.active);personalLexicon=active?new Set(active.text.split('\n')):null;}
+async function loadLexicon(){
+ const db=await lexiconDB();
+ try{
+  const c=await new Promise((resolve,reject)=>{
+   const tx=db.transaction('lists','readwrite'),st=tx.objectStore('lists'),request=st.get(lexiconKey);let result;
+   request.onsuccess=()=>{
+    if(request.result!==undefined){result=request.result;return;}
+    const legacy=st.get('current');
+    legacy.onsuccess=()=>{
+     const text=legacy.result;
+     result={active:null,lists:[]};
+     if(typeof text==='string'&&text.trim()){
+      const words=[...new Set(text.split(/\r?\n/).filter(Boolean))];
+      result={active:'legacy',lists:[{id:'legacy',name:lexText.legacy,text:words.join('\n'),count:words.length}]};
+     }
+     st.put(result,lexiconKey);st.delete('current');
+    };
+   };
+   tx.oncomplete=()=>resolve(result);tx.onerror=tx.onabort=()=>reject(tx.error||new Error(lexText.invalid));
+  });
+  if(!c||!Array.isArray(c.lists)||!c.lists.every(x=>typeof x.id==='string'&&typeof x.name==='string'&&typeof x.text==='string'&&Number.isInteger(x.count))||(c.active!==null&&!c.lists.some(x=>x.id===c.active)))throw new Error(lexText.invalid);
+  applyLexiconCatalog(c);
+ }finally{db.close();}
+}
+const lexiconReady=loadLexicon().catch(e=>{lexiconError=e;});
+async function storeLexiconCatalog(c){
+ const db=await lexiconDB();
+ try{await new Promise((resolve,reject)=>{const tx=db.transaction('lists','readwrite');tx.objectStore('lists').put(c,lexiconKey);tx.oncomplete=resolve;tx.onerror=tx.onabort=()=>reject(tx.error||new Error(lexText.invalid));});}
+ finally{db.close();}
+ applyLexiconCatalog(c);
+}
+function dictionary(){const d=dialog('<h2>Vérifier un mot</h2><p>Référence : L’Officiel du Scrabble (ODS 9), Larousse.</p><label for="dict-word">Mot à vérifier</label><input id="dict-word" maxlength="15" autocapitalize="characters"><p id="dict-result" aria-live="polite"></p><button id="dict-open" class="primary full">Ouvrir le vérificateur officiel FFSc</button><p class="muted">Connexion nécessaire. Le mot saisi est copié à l’ouverture : collez-le dans le site officiel.</p><h3>Lexique personnel hors ligne (facultatif)</h3><p class="muted">Importez un fichier texte autorisé, un mot par ligne. Sa conformité à l’ODS n’est pas garantie par l’application.</p><label for="dict-select">'+lexText.active+'</label><select id="dict-select" disabled></select><p id="dict-status" aria-live="polite">'+lexText.loading+'</p><input type="file" id="dict-file" accept=".txt,text/plain" disabled><div id="dict-import" hidden><p id="dict-preview"></p><label for="dict-name">'+lexText.name+'</label><input id="dict-name" maxlength="100"><label for="dict-target">'+lexText.target+'</label><select id="dict-target"></select><div class="actions"><button id="dict-save" class="primary">'+lexText.add+'</button><button id="dict-cancel-import">'+lexText.cancel+'</button></div></div><div id="dict-confirm-delete" hidden><p id="dict-delete-text"></p><div class="actions"><button id="dict-delete" class="danger">'+lexText.delete+'</button><button id="dict-cancel-delete">'+lexText.cancel+'</button></div></div><div class="actions"><button id="dict-remove" disabled>'+lexText.delete+'</button><button id="dict-close">'+lexText.close+'</button></div><p id="dict-feedback" aria-live="polite"></p>');
+ const q=id=>d.querySelector('#'+id);let busy=true,pending=null;
+ const active=()=>lexiconCatalog.lists.find(x=>x.id===lexiconCatalog.active);
+ function check(){
+  const w=normalizeWord(q('dict-word').value),a=active();
+  q('dict-open').textContent=w?lexText.copy:lexText.open;
+  q('dict-result').textContent=!w?'':personalLexicon&&a?(personalLexicon.has(w)?lexText.present:lexText.absent)+lexText.in+a.name+lexText.end:lexText.unavailable;
+ }
+ function controls(){
+  for(const id of ['dict-select','dict-file','dict-name','dict-target','dict-save','dict-cancel-import','dict-delete','dict-cancel-delete'])q(id).disabled=busy||!!lexiconError;
+  q('dict-remove').disabled=busy||!!lexiconError||!active();
+  q('dict-close').disabled=busy;
+ }
+ function render(){
+  const a=active(),lists=lexiconCatalog.lists;
+  q('dict-select').innerHTML='<option value="">'+esc(lexText.none)+'</option>'+lists.map(x=>'<option value="'+esc(x.id)+'">'+esc(x.name)+' ('+x.count+')</option>').join('');
+  q('dict-select').value=lexiconCatalog.active||'';
+  q('dict-status').textContent=(a?a.count+lexText.words:lists.length?lexText.none:lexText.empty)+' · '+lists.length+lexText.stored;
+  controls();check();
+ }
+ function clearImport(){pending=null;q('dict-import').hidden=true;q('dict-file').value='';}
+ function clearDelete(){q('dict-confirm-delete').hidden=true;}
+ async function operation(fn){
+  if(busy||lexiconError)return;
+  busy=true;controls();q('dict-feedback').textContent='';
+  try{await fn();}catch(e){notifyUser(lexText.error+e.message);}
+  finally{busy=false;if(d.open)render();}
+ }
+ q('dict-word').oninput=check;q('dict-open').onclick=()=>openDictionary(q('dict-word').value);q('dict-close').onclick=()=>{if(!busy)d.close();};
+ d.addEventListener('cancel',e=>{if(busy)e.preventDefault();});
+ q('dict-select').onchange=()=>{const id=q('dict-select').value||null;clearDelete();clearImport();operation(()=>storeLexiconCatalog({...lexiconCatalog,active:id}));};
+ q('dict-file').onchange=()=>{const f=q('dict-file').files[0];if(!f)return;clearImport();clearDelete();operation(async()=>{
+  if(f.size>8*1024*1024)throw new Error(lexText.large);
+  const words=[...new Set((await f.text()).split(/\r?\n/).map(x=>x.trim()).filter(x=>/^[A-Za-zÀ-ÖØ-öø-ÿŒœ]{2,15}$/.test(x)).map(normalizeWord))];
+  if(!words.length)throw new Error(lexText.badfile);
+  pending={text:words.join('\n'),count:words.length};q('dict-preview').textContent=words.length+lexText.pending;
+  q('dict-name').value=f.name.replace(/\.txt$/i,'').slice(0,100);
+  q('dict-target').innerHTML='<option value="">'+esc(lexText.new)+'</option>'+lexiconCatalog.lists.map(x=>'<option value="'+esc(x.id)+'">'+esc(lexText.replace+x.name)+'</option>').join('');
+  q('dict-save').textContent=lexText.add;q('dict-import').hidden=false;
+ });};
+ q('dict-target').onchange=()=>{q('dict-save').textContent=q('dict-target').value?lexText.saveReplace:lexText.add;};
+ q('dict-cancel-import').onclick=clearImport;
+ q('dict-save').onclick=()=>operation(async()=>{
+  if(!pending)return;
+  const name=q('dict-name').value.trim(),target=q('dict-target').value;
+  if(!name)throw new Error(lexText.nameRequired);
+  if(target&&!lexiconCatalog.lists.some(x=>x.id===target))throw new Error(lexText.missing);
+  const id=target||('list-'+Date.now().toString(36)+'-'+Math.random().toString(36).slice(2));
+  const entry={id,name,...pending};
+  const lists=target?lexiconCatalog.lists.map(x=>x.id===target?entry:x):[...lexiconCatalog.lists,entry];
+  await storeLexiconCatalog({active:id,lists});clearImport();q('dict-feedback').textContent=lexText.done;
+ });
+ q('dict-remove').onclick=()=>{if(!active())return;clearImport();q('dict-delete-text').textContent=lexText.deleteConfirm+active().name;q('dict-confirm-delete').hidden=false;};
+ q('dict-cancel-delete').onclick=clearDelete;
+ q('dict-delete').onclick=()=>operation(async()=>{
+  const lists=lexiconCatalog.lists.filter(x=>x.id!==lexiconCatalog.active);
+  await storeLexiconCatalog({active:lists[0]?.id||null,lists});clearDelete();q('dict-feedback').textContent=lexText.removed;
+ });
+ lexiconReady.then(()=>{if(!d.open)return;busy=false;render();if(lexiconError)notifyUser(lexText.error+lexiconError.message);});
+ check();
 }
 function validateRecord(turn){
  if(!game.verifyAll){record(turn);return;}
