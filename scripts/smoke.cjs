@@ -35,6 +35,7 @@ const {pathToFileURL}=require('node:url');
   await p.waitForFunction(()=>document.querySelector('#dict-select').value==='legacy');
   await p.locator('#dict-word').fill('CHAT');
   assert.match(await p.locator('#dict-result').innerText(),/Présent|Present/);
+  assert.equal(await p.locator('#dict-word').evaluate(e=>e.classList.contains('dict-valid')),true);
   const importList=async(name,words,target='')=>{
     await p.locator('#dict-file').setInputFiles({name:name+'.txt',mimeType:'text/plain',buffer:Buffer.from(words)});
     await p.locator('#dict-import').waitFor({state:'visible'});
@@ -50,6 +51,9 @@ const {pathToFileURL}=require('node:url');
   await p.locator('#dict-select').selectOption('legacy');
   await p.waitForFunction(()=>lexiconCatalog.active==='legacy');
   assert.match(await p.locator('#dict-result').innerText(),/Absent/);
+  assert.equal(await p.locator('#dict-word').evaluate(e=>e.classList.contains('dict-invalid')),true);
+  await p.locator('#dict-word').fill('');
+  assert.equal(await p.locator('#dict-word').evaluate(e=>e.classList.contains('dict-invalid')||e.classList.contains('dict-valid')),false);
   await p.reload();
   await p.getByRole('button',{name:'Vérifier un mot',exact:true}).click();
   await p.waitForFunction(()=>document.querySelector('#dict-select').value==='legacy');

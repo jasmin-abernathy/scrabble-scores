@@ -204,6 +204,9 @@ function dictionary(){const d=dialog('<h2>Vérifier un mot</h2><p>Référence : 
  function check(){
   const w=normalizeWord(q('dict-word').value),a=active();
   q('dict-open').textContent=w?lexText.copy:lexText.open;
+  const known=!!w&&!!personalLexicon&&!!a;const present=known&&personalLexicon.has(w);
+  q('dict-word').classList.toggle('dict-valid',present);q('dict-word').classList.toggle('dict-invalid',known&&!present);
+  if(known&&!present)q('dict-word').setAttribute('aria-invalid','true');else q('dict-word').removeAttribute('aria-invalid');
   q('dict-result').textContent=!w?'':personalLexicon&&a?(personalLexicon.has(w)?lexText.present:lexText.absent)+lexText.in+a.name+lexText.end:lexText.unavailable;
  }
  function controls(){
