@@ -12,7 +12,7 @@ LettroScore was originally named Scrabble Scores. It is an independent Android s
 
 2–4 players, reusable profiles, optional timer, manual or assisted scoring, premiums, blanks, word extensions and crosses, bag and rack tracking, undo, challenges, endgame adjustments, local game history, statistics and Android result sharing. No virtual board or automatic adjudication of board placement.
 
-International rules reference: Collins Scrabble Words (CSW24); North American competitive lists differ. No proprietary dictionary is bundled. Use the external Collins word checker or import an authorised personal TXT list. [Privacy](PRIVACY.md).
+International rules reference: Collins Scrabble Words (CSW24); North American competitive lists differ. No proprietary dictionary is bundled. Use the external Collins word checker or import authorised personal TXT lists, saved offline with active-list selection and explicit replacement. [Privacy](PRIVACY.md).
 
 ## Licence and attribution
 
