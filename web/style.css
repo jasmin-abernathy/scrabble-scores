@@ -13,3 +13,7 @@
 .turn-dictionary{background:#345b8c}
 
 .coffee-button{font-size:13px;padding:7px 12px;min-height:40px;font-weight:600;background:var(--paper);color:var(--ink);border:1px solid var(--line)}
+
+/* Personal word list feedback: keep the textual result for accessibility. */
+#dict-word.dict-valid{background:#d7f0db;color:#183d24;border-color:#38814b}
+#dict-word.dict-invalid{background:#fbe0de;color:#78271f;border-color:#b4483f}
